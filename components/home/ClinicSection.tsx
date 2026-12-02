@@ -27,7 +27,7 @@ const SLIDES = [
         알맞은 수술을 찾습니다.
       </>
     ),
-    href: "/vision/pre-care",
+    href: "/vision/smile",
   },
   {
     tab: "백내장",

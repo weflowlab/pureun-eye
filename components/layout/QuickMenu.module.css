@@ -72,7 +72,7 @@
 }
 
 /* 실제 앱 색 (전화 · 카카오 · 인스타 · 블로그): 마우스를 올리면 제 색 그대로 살짝 떠오름 */
-.blog .icon { color: #fff; background: #2c77b8; } /* 로고 파란색 */
+.blog .icon { color: #fff; background: #006eb6; } /* 새 로고 심볼 평균 파란색 (scripts/make-logo.py 로 뽑음) */
 .brand .icon { transition: transform 0.25s ease, filter 0.25s ease; }
 .brand:hover .icon { filter: brightness(1.05); transform: translateY(-2px); }
 .call .icon { color: #fff; background: #2fbf57; }

@@ -73,7 +73,7 @@ export default function PreCareSection() {
             <br />
             의료진이 결과를 꼼꼼히 확인합니다.
           </p>
-          <Link href="/vision/pre-care" className={styles.more} suppressHydrationWarning data-aos="fade-up" data-aos-delay="200" data-aos-duration="1500">
+          <Link href="/vision/smile" className={styles.more} suppressHydrationWarning data-aos="fade-up" data-aos-delay="200" data-aos-duration="1500">
             수술 전 진료 시스템 보기 <span aria-hidden="true">→</span>
           </Link>
         </div>

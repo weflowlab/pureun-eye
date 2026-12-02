@@ -39,7 +39,7 @@ function HeaderView({ pathname }: { pathname: string | null }) {
         <div className={styles.cont}>
           {/* 로고 */}
           <Link href="/" className={styles.logo} aria-label={SITE.name}>
-            <Image src="/images/logo/logo.webp" alt={SITE.name} width={188} height={60} priority className={styles.logoImg} />
+            <Image src="/images/logo/logo.webp" alt={SITE.name} width={194} height={60} priority className={styles.logoImg} />
           </Link>
 
           {/* PC 메뉴 (1210px 이하 숨김): 대메뉴 아래 하위메뉴 드롭다운 */}

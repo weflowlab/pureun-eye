@@ -18,7 +18,7 @@ export default function Footer() {
             {/* 브랜드: 로고 · 소개 · 바로가기 */}
             <div>
               <Link href="/" className={styles.logoWrap} aria-label={SITE.name}>
-                <Image src="/images/logo/logo.webp" alt={SITE.name} width={188} height={60} className={styles.logo} />
+                <Image src="/images/logo/logo.webp" alt={SITE.name} width={194} height={60} className={styles.logo} />
               </Link>
               <p className={styles.tagline}>
                 {SITE.since}년부터 전주에서,

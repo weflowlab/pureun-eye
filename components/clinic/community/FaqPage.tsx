@@ -53,17 +53,17 @@ const FAQ_GROUPS: { title: string; items: Faq[] }[] = [
       {
         q: "수술 전 검사는 어떤 것을 하나요?",
         a: <>시력·굴절, 각막, 안구 구조, 망막·시신경 등 33가지 검사를 진행합니다. 망막 검사는 망막클리닉 보임에서 함께 확인합니다.</>,
-        link: { href: "/vision/pre-care", label: "수술 전 진료 시스템" },
+        link: { href: "/vision/smile", label: "스마일라식" },
       },
       {
         q: "라식 · 라섹 · 스마일 중 어떤 수술이 맞나요?",
         a: <>각막 두께, 시력, 생활 환경에 따라 적합한 수술이 다릅니다. 검사 결과를 바탕으로 의료진과 상의해 결정합니다.</>,
-        link: { href: "/vision/fact-check", label: "FACT CHECK" },
+        link: { href: "/vision/smile", label: "스마일라식 · 라섹 비교" },
       },
       {
         q: "검사 당일 수술도 가능한가요?",
         a: <>안전을 위해 검사와 수술은 같은 날 진행하지 않습니다.</>,
-        link: { href: "/vision/post-care", label: "수술 후의 관리 시스템" },
+        link: { href: "/vision/lasek", label: "라섹" },
       },
     ],
   },

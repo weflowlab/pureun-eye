@@ -27,7 +27,7 @@ const DEPARTMENTS: Department[] = [
       <>시력교정수술의 시작은 <br /><span className={styles.highlight}>꼼꼼한 수술 전 검사</span>입니다.</>,
       <>{EXAM_TOTAL}가지 정밀 검사 결과를 종합해 <br />스마일 · 라식 · 라섹 중 <br className={styles.moBr} /><span className={styles.highlight}>내 눈에 맞는 방법</span>을 함께 정합니다.</>,
     ],
-    links: [["vision", "pre-care"], ["vision", "smile"], ["vision", "lasik"]],
+    links: [["vision", "smile"], ["vision", "lasek"]],
   },
   {
     name: "푸른 백내장 노안센터",

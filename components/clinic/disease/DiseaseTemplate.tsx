@@ -36,7 +36,13 @@ const TRUST = {
 function lines(text: string, keyPrefix = "") {
   return text.split("\n").map((line, i) => (
     <Fragment key={`${keyPrefix}${i}`}>
-      {i > 0 && <br className="mo_block" />}
+      {/* PC 에서는 br 이 숨겨지므로 앞에 띄어쓰기를 둬야 두 줄이 붙지 않는다 */}
+      {i > 0 && (
+        <>
+          {" "}
+          <br className="mo_block" />
+        </>
+      )}
       {line}
     </Fragment>
   ));
@@ -109,8 +115,9 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                   <figure key={f.title} suppressHydrationWarning data-aos="fade-up" data-aos-delay={i * 80}>
                     <div className={styles.figImg}>
                       <Placeholder label={f.label} aspectRatio="16 / 10" stock={false} />
-                      <span className={styles.pill}>{f.title}</span>
                     </div>
+                    {/* 라벨은 그림을 가리지 않게 아래에 */}
+                    <span className={styles.pill}>{f.title}</span>
                     {f.desc && <figcaption>{text(f.desc)}</figcaption>}
                   </figure>
                 ))}

@@ -14,8 +14,8 @@ import styles from "./TreatmentSection.module.css";
 
 // 진료과목별 대표 치료 (각 페이지 원고 기준) — 설명은 모두 두 줄 (줄바꿈은 \n)
 const SLIDES = [
-  { title: "Smile 4 me", desc: "각막 절편 없이 작은 절개창으로\n교정하는 시력교정수술입니다.", href: "/vision/smile" },
-  { title: "LASIK / LASEK", desc: "정밀 검사로 각막 상태를 확인해\n알맞은 수술 방법을 선택합니다.", href: "/vision/lasik" },
+  { title: "스마일라식", desc: "각막 절편 없이 작은 절개창으로\n교정하는 시력교정수술입니다.", href: "/vision/smile" },
+  { title: "라섹", desc: "상피만 걷어내고 각막 표면을 교정하는\n절편 없는 시력교정수술입니다.", href: "/vision/lasek" },
   { title: "백내장 수술", desc: "정밀 검사와 생활 방식에 맞춰\n알맞은 인공수정체를 고릅니다.", href: "/cataract/about" },
   { title: "인공수정체 탈구", desc: "수술 후 다시 흐려졌다면\n렌즈 위치와 망막까지 함께 확인합니다.", href: "/cataract/iol" },
   { title: "망막박리", desc: "망막이 떨어지는 질환으로,\n빠른 진단과 수술이 중요합니다.", href: "/retina/detachment" },
@@ -84,7 +84,8 @@ export default function TreatmentSection() {
             <SwiperSlide key={s.title} className={styles.slide}>
               <Link href={s.href} className={styles.item}>
                 <div className={styles.cover}>
-                  <Placeholder label={s.title} aspectRatio="4 / 3" />
+                  {/* 임시 스톡 사진은 쓰지 않는다 (병원 사진·3D 그림만, 없으면 빈 자리) */}
+                  <Placeholder label={s.title} aspectRatio="4 / 3" stock={false} />
                 </div>
                 <p className={styles.title}>{s.title}</p>
                 <p className={styles.desc}>

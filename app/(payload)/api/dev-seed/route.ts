@@ -19,12 +19,12 @@ const BANNER_STOCK = [
   { file: "exam-slitlamp.webp", alt: "세극등 현미경으로 눈을 검사하는 모습" },
 ];
 
-// 파일명으로 이미지를 찾고, 없으면 public/images/stock 의 파일을 올린다 → media id
-async function stockMediaId(payload: Payload, context: Record<string, unknown>, file: string, alt: string): Promise<number | null> {
+// 파일명으로 이미지를 찾고, 없으면 public/images/{dir} 의 파일을 올린다 → media id (dir: "stock" 스톡, "photo" 병원 촬영 사진)
+async function stockMediaId(payload: Payload, context: Record<string, unknown>, file: string, alt: string, dir = "stock"): Promise<number | null> {
   const found = await payload.find({ collection: "media", where: { filename: { equals: file } }, limit: 1, depth: 0 });
   if (found.docs[0]) return found.docs[0].id;
   try {
-    const data = await fs.readFile(path.resolve(process.cwd(), "public/images/stock", file));
+    const data = await fs.readFile(path.resolve(process.cwd(), "public/images", dir, file));
     // context 는 호출마다 새 객체로 (Blob 플러그인이 req.context 에 업로드 건너뛰기 표시를 남기는 일이 있다)
     const doc = await payload.create({ collection: "media", context: { ...context }, file: { data, name: file, mimetype: "image/webp", size: data.byteLength }, data: { alt } });
     return doc.id;
@@ -179,10 +179,12 @@ export async function GET(req: Request): Promise<Response> {
     }
   }
   let newDoctors = 0;
+  let newPhotos = 0;
   for (const [i, d] of doctors.entries()) {
     const found = await payload.find({ collection: "doctors", where: { slug: { equals: d.slug } }, limit: 1, depth: 0 });
-    if (!found.docs[0]) {
-      await payload.create({
+    let doc = found.docs[0];
+    if (!doc) {
+      doc = await payload.create({
         collection: "doctors",
         context,
         data: {
@@ -197,8 +199,16 @@ export async function GET(req: Request): Promise<Response> {
       });
       newDoctors++;
     }
+    // 프로필 사진이 비어 있으면 병원 촬영 정면 사진(public/images/photo/doctor-{slug}.webp, 홈페이지와 같은 파일)을 올려 연결한다. 관리자에서 바꾼 사진은 건드리지 않는다
+    if (!doc.photo) {
+      const photo = await stockMediaId(payload, context, `doctor-${d.slug}.webp`, `${d.name} ${d.title} 프로필 사진`, "photo");
+      if (photo) {
+        await payload.update({ collection: "doctors", id: doc.id, context, data: { photo } });
+        newPhotos++;
+      }
+    }
   }
-  log.push(`카테고리 ${categories.length}개 (새로 만든 것 ${newCategories}), 의료진 ${doctors.length}명 (새로 만든 것 ${newDoctors})`);
+  log.push(`카테고리 ${categories.length}개 (새로 만든 것 ${newCategories}), 의료진 ${doctors.length}명 (새로 만든 것 ${newDoctors}, 프로필 사진 새로 연결 ${newPhotos})`);
 
   // 5) 글: 주제별 4편 + 본보기 글 (스톡 사진 연결 포함). 관련 글은 id 가 모두 정해진 뒤 2차로 연결
   const all = [...articles, sampleArticle];

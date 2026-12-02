@@ -79,20 +79,23 @@
 .n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
 .figImg { position: relative; }
+.figures figure { text-align: center; }
+/* 알약 라벨: 그림을 가리지 않도록 그림 아래 가운데 */
+/* 블록으로 두어 줄 높이 여백 없이: 사진–칩, 칩–설명 간격이 똑같이 14px */
 .pill {
-  position: absolute;
-  bottom: 22px;
-  left: 50%;
-  padding: 9px 24px;
+  display: block;
+  width: fit-content;
+  margin: 14px auto 0;
+  padding: 8px 22px;
+  line-height: 1.4;
   color: #fff;
-  font-size: 17px;
+  font-size: 16px;
   font-weight: 700;
   white-space: nowrap;
   background: var(--point);
   border-radius: 40px;
-  transform: translateX(-50%);
 }
-.figures figcaption { margin-top: 16px; color: #666; font-size: 16px; line-height: 1.65; text-align: center; }
+.figures figcaption { margin-top: 14px; color: #666; font-size: 16px; line-height: 1.65; text-align: center; }
 
 /* ───── 증상: 가로로 흐르는 사진 카드 ───── */
 .sky { background: var(--sky); }
@@ -484,8 +487,8 @@
   .figures figure { text-align: center; }
   .figImg { border-radius: 16px; }
   .figImg > div { border-radius: inherit; }
-  .pill { position: static; display: inline-block; margin-top: 12px; padding: 6px 12px; font-size: 14px; border-radius: 8px; transform: none; }
-  .figures figcaption { margin-top: 8px; font-size: 14px; }
+  .pill { position: static; display: block; margin: 10px auto 0; padding: 6px 12px; font-size: 14px; border-radius: 8px; transform: none; }
+  .figures figcaption { margin-top: 10px; font-size: 14px; }
   /* 수술 과정 사진은 가운데 */
   /* 가운데 정렬 — 세로 flex 안이라 폭을 명시해야 사진 자리가 줄어들지 않음 */
   .processImgMo { width: 100%; max-width: 300px; margin-inline: auto; }

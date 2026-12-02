@@ -51,17 +51,14 @@ const MAP: Record<string, Pic> = {
   "암슬러 격자": { src: "/images/vision/amsler.webp", contain: true },
   "시력 · 암슬러 격자 검사": { src: "/images/vision/amsler.webp", contain: true },
 
-  // 검사 장면 (임시 스톡) · 장비
-  "세극등 검사": { src: "/images/stock/exam-slitlamp.webp" },
+  // 검사 장비 (진단 단계 카드). 치료·수술 단계는 장비 컷 대신 원장 수술 장면 사진을 쓴다 (lib/photos.ts) — 한 줄 안에서 종류가 섞이지 않게
+  "세극등 검사": { src: "/images/photo/doctor-kim-han-gyu-clinic-2.webp" }, // 같은 페이지의 산동 안저검사(cha-dong-min-clinic)와 다른 사진
   "초광각 촬영 · OCT": eq("optos-daytona"),
   "초광각 안저촬영": eq("optos-daytona"),
   OCT: eq("zeiss-oct-hd5000"),
   "OCT · OCT 혈관조영": eq("zeiss-oct-hd5000"),
   형광안저혈관조영: eq("heidelberg-spectralis"),
   "형광 · ICG 혈관조영": eq("heidelberg-spectralis"),
-  "수정체 제거와 렌즈 삽입": eq("centurion"),
-  유리체절제술: eq("constellation"),
-  "Nd-YAG 레이저 치료": eq("ellex-ultra-q"),
 };
 
 export const picFor = (label: string): Pic | undefined => MAP[label];

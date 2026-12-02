@@ -9,7 +9,14 @@ export default function Pic({ label, aspectRatio }: { label: string; aspectRatio
   if (!pic) return <Placeholder label={label} aspectRatio={aspectRatio} stock={false} />;
   return (
     <div className={`${styles.pic} ${pic.contain ? styles.contain : ""}`} style={{ aspectRatio }} suppressHydrationWarning data-aos="reveal">
-      <Image src={pic.src} alt={label.replace(/ 이미지$/, "")} fill sizes="(max-width: 768px) 100vw, 50vw" />
+      {/* 시야 사진(병원 외관)은 넓은 칸에서 잘릴 때 위쪽 간판이 남도록 위 기준 */}
+      <Image
+        src={pic.src}
+        alt={label.replace(/ 이미지$/, "")}
+        fill
+        sizes="(max-width: 768px) 100vw, 50vw"
+        style={pic.src.startsWith("/images/vision/") ? { objectPosition: "50% 8%" } : undefined}
+      />
     </div>
   );
 }

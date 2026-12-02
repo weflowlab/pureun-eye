@@ -33,7 +33,7 @@ export function BlogMenuSheet({ open, onClose }: Props) {
       {/* 상단: 로고 + 닫기 */}
       <div className="flex h-16 shrink-0 items-center justify-between border-b border-neutral-200 px-5">
         <Link href="/blog" onClick={onClose} aria-label="웹블로그 홈으로 이동">
-          <Image src="/images/logo/logo.webp" alt={clinic.name} width={188} height={60} className="h-7 w-auto" />
+          <Image src="/images/logo/logo.webp" alt={clinic.name} width={194} height={60} className="h-7 w-auto" />
         </Link>
         <button type="button" onClick={onClose} aria-label="메뉴 닫기" className="-mr-2 rounded-full p-2 text-neutral-700 hover:bg-neutral-100">
           <IconX className="size-6" />

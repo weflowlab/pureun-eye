@@ -18,6 +18,10 @@ export const SITE = {
   since: 2001,
   kakaoUrl: "#",
   instagramUrl: "#",
+  /** 메인 히어로 배경 영상 (병원 유튜브 "전주푸른안과 진료철학", 1분 37초). 영상 파일을 직접 올리지 않고 유튜브를 무음·반복으로 깐다 */
+  heroYoutubeId: "RQANu1LUoPs",
+  /** 반복 구간(초). 영상 길이 97.3초 — 마지막 로고 화면까지 다 보여 주고, 끝(추천 영상 화면) 직전에 처음으로 돌아간다 */
+  heroLoop: { start: 0, end: 96.5 },
   /** 웹블로그 (같은 사이트의 /blog — Payload CMS 로 관리) */
   blogUrl: "/blog",
   // 지도 앱 링크: 현재는 검색 링크 — 병원에서 정확한 장소 링크를 받으면 교체
@@ -52,12 +56,10 @@ export const MENU: MenuGroup[] = [
     slug: "vision",
     label: "시력교정 클리닉",
     labelEn: "VISION CORRECTION",
+    // 하위 메뉴는 수술 두 가지만 (2026-12-01 병원 결정). 예전 주소(pre-care · lasik · post-care · fact-check)는 next.config 에서 이쪽으로 보낸다
     pages: [
-      { slug: "pre-care", label: "수술 전 진료 시스템" },
-      { slug: "lasik", label: "LASIK / LASEK" },
-      { slug: "smile", label: "Smile 4 me" },
-      { slug: "post-care", label: "수술 후의 관리 시스템" },
-      { slug: "fact-check", label: "FACT CHECK" },
+      { slug: "smile", label: "스마일라식" },
+      { slug: "lasek", label: "라섹" },
     ],
   },
   {

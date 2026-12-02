@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, type CSSProperties } from "react";
-import Placeholder from "@/components/common/Placeholder";
+import HeroVideo from "./HeroVideo";
 import styles from "./HeroSection.module.css";
 
 /**
@@ -33,9 +33,8 @@ export default function HeroSection() {
   return (
     <section ref={ref} className={styles.wrap} style={{ "--hero-p": 0 } as CSSProperties}>
       <div className={styles.card}>
-        {/* 배경 영상 자리 (autoplay · muted · loop) */}
-        <Placeholder label="메인 인트로 영상" dark className={styles.media} />
-        <div className={styles.veil} aria-hidden="true" />
+        {/* 배경 영상 (유튜브 무음 · 자동재생 · 반복, 재생 전엔 단체사진 포스터). 글자가 없으니 어두운 막은 덮지 않는다 */}
+        <HeroVideo />
 
       </div>
     </section>

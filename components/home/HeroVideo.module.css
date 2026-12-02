@@ -1,0 +1,66 @@
+/* 히어로 배경 영상: 포스터 위에 유튜브 iframe 을 cover 로 깐다 */
+.wrap {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #0f1c3f;
+  /* 칸 크기를 cq 단위로 읽어 16:9 iframe 을 cover 로 맞춘다 */
+  container-type: size;
+}
+.poster {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.video {
+  /* 영상 폭은 칸을 덮는 최소 폭(cover) 그대로 두고 좌우는 자르지 않는다.
+     iframe 높이만 영상(16:9)보다 위아래 90px 씩 더 주면 유튜브가 그 여백을 검은 띠로 채우고,
+     제목 띠(맨 위)와 로고(맨 아래)가 그 여백에 놓여 보이는 영역 밖으로 나간다. 영상은 iframe 가운데에 그려진다 */
+  --w: max(100cqw, 100cqh * 16 / 9);
+  --bleed: 90px;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: var(--w);
+  height: calc(var(--w) * 9 / 16 + var(--bleed) * 2);
+  border: 0;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s ease;
+}
+/* 실제 재생이 시작되면 포스터 위로 드러난다 */
+.videoOn { opacity: 1; }
+
+/* 소리 켜기/끄기 버튼: 카드 오른쪽 아래, 플레이어(z 2) 위 */
+.sound {
+  position: absolute;
+  /* 카드는 clip-path 로 --gap 만큼 안쪽이 보이는 영역이므로, 보이는 모서리 기준으로 여백을 둔다 (스크롤하면 gap 이 0 이 되며 같이 움직인다) */
+  right: calc(var(--gap, 0px) + 32px);
+  bottom: calc(var(--gap, 0px) + 32px);
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(10, 16, 30, 0.45);
+  backdrop-filter: blur(6px);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+.sound:hover { background: rgba(10, 16, 30, 0.7); }
+@media screen and (max-width: 768px) {
+  .sound { right: calc(var(--gap, 0px) + 20px); bottom: calc(var(--gap, 0px) + 20px); width: 40px; height: 40px; }
+}
+/* 교체 중: 들어오는 쪽이 위(z 2)에서 나타나고, 나가는 쪽은 아래(z 1)에 그대로 보인 채 남아 있다가 페이드가 끝나면 즉시 꺼진다.
+   보이는 쪽은 클릭이 통한다 — 영상 영역을 누르면 멈춤·재생 (유튜브로 이동하는 제목 띠·로고는 보이는 영역 밖) */
+.videoTop { z-index: 2; pointer-events: auto; }
+.videoUnder { z-index: 1; opacity: 1; transition: none; }

@@ -27,9 +27,6 @@
   background: #0f1c3f;
   clip-path: inset(var(--gap-top) var(--gap) var(--gap) round calc((1 - var(--hero-p)) * var(--radius-max)));
 }
-.media { position: absolute !important; inset: 0; z-index: 0; }
-/* 가독성 어두운 막 */
-.veil { position: absolute; inset: 0; z-index: 1; background: rgba(5, 12, 30, 0.2); }
 
 /* 모바일: 헤더 50px 아래 한 화면, 카드 여백은 좁게 */
 @media screen and (max-width: 1210px) {
