@@ -9,6 +9,9 @@ const nextConfig: NextConfig = {
     return [
       ...MENU.filter((g) => groupHref(g) !== `/${g.slug}`).map((g) => ({ source: `/${g.slug}`, destination: groupHref(g), permanent: false })),
       { source: "/intro", destination: "/about/doctors", permanent: true },
+      // 고객후기는 의료법 검토 전까지 내려 둠 → 공지사항으로
+      { source: "/community/reviews", destination: "/community/notice", permanent: false },
+      { source: "/community/reviews/:id", destination: "/community/notice", permanent: false },
       // 시력교정 하위 메뉴를 스마일라식 · 라섹 둘로 줄이면서 없어진 주소
       { source: "/vision/lasik", destination: "/vision/lasek", permanent: true },
       { source: "/vision/pre-care", destination: "/vision/smile", permanent: true },

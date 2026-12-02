@@ -1,3 +1,4 @@
+// 고객후기 원고 — 의료법(치료 후기 광고) 검토 전까지 사이트에서 내려 둠 (2026-12-02). 다시 켤 때: lib/site.ts 메뉴, components/sub/pages.tsx, app/(site)/community/reviews/[id] 복원 (git 9621a6f 참고)
 import type { NewsPost } from "@/lib/news";
 
 /**

@@ -92,7 +92,7 @@ export const MENU: MenuGroup[] = [
     pages: [
       { slug: "notice", label: "공지사항" },
       { slug: "faq", label: "자주묻는질문" },
-      { slug: "reviews", label: "고객후기" },
+      // 고객후기(reviews)는 의료법(치료 후기 광고) 검토 전까지 내림 (2026-12-02). 원고는 lib/reviews.ts 에 남겨 둠
     ],
   },
   {
