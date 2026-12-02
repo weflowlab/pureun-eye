@@ -95,6 +95,22 @@ export async function GET(req: Request): Promise<Response> {
   const context = { disableRevalidate: true, seed: true }; // 페이지 재생성 폭주 방지
   const log: string[] = [];
 
+  // GET /api/dev-seed?only=doctor-photos → 의료진 프로필 사진만 연결하고 끝 (운영 DB 에 쓸 때: 글·문구는 건드리지 않음)
+  if (new URL(req.url).searchParams.get("only") === "doctor-photos") {
+    let linked = 0;
+    for (const d of doctors) {
+      const found = await payload.find({ collection: "doctors", where: { slug: { equals: d.slug } }, limit: 1, depth: 0 });
+      const doc = found.docs[0];
+      if (!doc || doc.photo) continue;
+      const photo = await stockMediaId(payload, context, `doctor-${d.slug}.webp`, `${d.name} ${d.title} 프로필 사진`, "photo");
+      if (photo) {
+        await payload.update({ collection: "doctors", id: doc.id, context, data: { photo } });
+        linked++;
+      }
+    }
+    return new Response(`의료진 프로필 사진 새로 연결 ${linked}명`);
+  }
+
   // 1) 첫 관리자 계정
   const users = await payload.find({ collection: "users", limit: 1 });
   if (users.totalDocs === 0) {
