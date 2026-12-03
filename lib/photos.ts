@@ -61,8 +61,9 @@ const BANNER_BY_GROUP: Record<string, PhotoKey> = {
   vision: "exam-02",
   cataract: "doctor-kim-han-gyu-clinic", // 진료 장면 (수술실 전경 or-wide-1 은 환자 다리가 보여 뺌)
   retina: "doctor-cha-dong-min-clinic-2",
-  community: "consult-02",
-  contact: "consult-02", // 푸터 위 상담 띠(consult-01)와 같은 페이지에 겹치지 않게
+  // 상담 장면(유리 너머, 가로로 넓은 구도). consult-02 는 인물이 크게 잡혀 PC 의 납작한 배너에서 머리 · 손이 같이 안 들어가 바꿈 (2026-12-03)
+  community: "consult-01",
+  contact: "consult-01",
 };
 
 /**
@@ -80,7 +81,7 @@ const FOCUS: Partial<Record<PhotoKey, string>> = {
   "doctor-kim-han-gyu-clinic": "50% 32%",
   "exam-02": "30% 30%", // 왼쪽 두 사람(검사받는 분 · 직원)이 가운데 오게
   "consult-02": "50% 35%",
-  "consult-01": "50% 35%",
+  "consult-01": "50% 55%", // 배너(PC)에서 헤더 아래로 머리부터 책상 위 손까지 들어오게
 };
 
 /** 사진 경로 → object-position (지정이 없으면 undefined = 가운데) */

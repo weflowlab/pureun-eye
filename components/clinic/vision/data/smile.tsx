@@ -109,7 +109,7 @@ export const SMILE: Procedure = {
           </>
         ),
       },
-      { title: "렌티큘 제거", desc: "통로로 렌티큘을 꺼내면 각막 곡률이 바뀌어 초점이 망막에 맞습니다. 봉합은 없습니다." },
+      { title: "렌티큘 제거", desc: <>통로로 렌티큘을 꺼내면 각막 곡률이 바뀌어 <br className="pc_block" />초점이 망막에 맞습니다. 봉합은 없습니다.</> },
     ],
   },
   compare: {

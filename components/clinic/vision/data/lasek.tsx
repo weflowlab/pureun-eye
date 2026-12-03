@@ -36,7 +36,7 @@ export const LASEK: Procedure = {
   candidates: {
     title: "이런 분들이 *많이 찾습니다*",
     items: [
-      { icon: <Layers size={ICON} aria-hidden />, title: "각막이 얇은 분", desc: "절편을 만들지 않아 같은 도수에서 잔여 각막을 가장 많이 남깁니다." },
+      { icon: <Layers size={ICON} aria-hidden />, title: "각막이 얇은 분", desc: <>절편을 만들지 않아 <br className="pc_block" />같은 도수에서 잔여 각막을 가장 많이 남깁니다.</> },
       {
         icon: <ShieldCheck size={ICON} aria-hidden />,
         title: "외상 위험이 큰 직업 · 취미",

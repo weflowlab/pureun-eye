@@ -59,8 +59,8 @@ export default function IntroPage() {
             </div>
             <div className={styles.philoText} suppressHydrationWarning data-aos="fade-up" data-aos-delay="100">
               <p className={styles.body}>
-                궁극적으로 환자와 의료진 모두 사람이며, 기술은 사람의 삶을 위한 것이기 때문입니다. 꼭 필요한 검사를 빠뜨리지 않고, 수술 후
-                관리까지 생각하며 진료합니다.
+                궁극적으로 환자와 의료진 모두 사람이며, 기술은 사람의 삶을 위한 것이기 때문입니다. 꼭 필요한 검사를 빠뜨리지 않고, <br className="pc_block" />
+                수술 후 관리까지 생각하며 진료합니다.
               </p>
               <dl className={styles.stats}>
                 {STATS.map((s) => (

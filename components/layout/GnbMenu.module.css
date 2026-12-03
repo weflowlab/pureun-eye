@@ -1,4 +1,4 @@
-/* 전체 메뉴 패널 (PC: 위에서 아래로 슬라이드) — 브랜드 남색 */
+/* 전체 메뉴 패널 (PC: 위에서 아래로 슬라이드) — 로고 원과 같은 파랑 계열을 한 톤 어둡게 (PC · 모바일 같은 색, 2026-12-03) */
 .gnb {
   position: fixed;
   top: -100%;
@@ -6,7 +6,7 @@
   z-index: 2147483647;
   width: 100vw;
   height: 100vh;
-  background: linear-gradient(135deg, #152c6b 0%, #0f2152 100%);
+  background: linear-gradient(160deg, #0064a8 0%, #003b73 100%);
   /* 닫혀 있을 땐 보이지 않게(화면 밖 패널이 가로 스크롤 폭을 늘리지 않도록) — 슬라이드가 끝난 뒤 숨김 */
   visibility: hidden;
   transition: top 0.4s ease-in, visibility 0s linear 0.4s;
@@ -35,7 +35,7 @@
   transition: transform 0.5s, background 0.3s, color 0.3s;
 }
 .xBtn:hover {
-  color: var(--color-primary);
+  color: #003b73;
   background: #fff;
   transform: translate(50%, -50%) rotate(90deg);
 }
@@ -65,8 +65,9 @@
   flex-shrink: 0;
   margin-right: 50px;
 }
+/* 파란 바탕에서는 금색 대신 흰색 계열로 포인트 */
 .eyebrow {
-  color: var(--color-accent);
+  color: #ffffffb3;
   font-size: 13px;
   font-weight: 700;
   letter-spacing: 0.25em;
@@ -89,7 +90,7 @@
   transition: color 0.3s;
 }
 .tel:hover {
-  color: var(--color-accent);
+  opacity: 0.8;
 }
 .hours {
   margin-top: 14px;
@@ -122,7 +123,7 @@
   transition: border-color 0.3s;
 }
 .dep > li:hover {
-  border-left-color: var(--color-accent);
+  border-left-color: #fff;
 }
 .dep > li h3 {
   font-size: 1.2vw;
@@ -140,9 +141,9 @@
   text-align: left;
   cursor: default;
 }
-/* 대메뉴 위 영문 라벨 (골드) */
+/* 대메뉴 위 영문 라벨 */
 .dep > li h3 em {
-  color: var(--color-accent);
+  color: #ffffffb3;
   font-family: var(--font-playfair);
   font-size: 11px;
   font-weight: 700;
@@ -170,7 +171,7 @@
   left: -12px;
   width: 4px;
   height: 4px;
-  background: var(--color-accent);
+  background: #fff;
   border-radius: 50%;
   opacity: 0;
   transform: translateY(-50%);
@@ -181,6 +182,14 @@
   transform: translateX(4px);
 }
 .sub a:hover::before {
+  opacity: 1;
+}
+/* 지금 보고 있는 하위 메뉴: 굵은 흰 글씨 + 왼쪽 점 (대메뉴는 모바일에서 펼쳐 두기만 하고 따로 표시하지 않음) */
+.sub a.current {
+  color: #fff;
+  font-weight: 700;
+}
+.sub a.current::before {
   opacity: 1;
 }
 
@@ -196,8 +205,6 @@
     /* 사파리 주소창을 뺀 실제 보이는 높이 (미지원 브라우저는 100vh) */
     height: 100vh;
     height: 100dvh;
-    /* 모바일 메뉴: 로고 원과 같은 파랑 계열을 한 톤 어둡게 (#0064a8 → #003b73, 로고 그대로는 너무 밝았음) */
-    background: linear-gradient(160deg, #0064a8 0%, #003b73 100%);
     transition: right 0.4s ease-in, visibility 0s linear 0.4s;
   }
   .gnb.open {
@@ -297,10 +304,5 @@
   .sub a {
     font-size: 15px;
   }
-  .sub a::before { background: #fff; }
-  /* 지금 보고 있는 하위 메뉴: 굵은 흰 글씨 + 왼쪽 점 (대메뉴는 펼쳐 두기만 하고 따로 표시하지 않음) */
-  .sub a.current { color: #fff; font-weight: 700; }
-  .sub a.current::before { opacity: 1; }
-  .tel:hover { color: #fff; opacity: 0.8; }
   .dep > li { border-bottom-color: #ffffff2e; }
 }

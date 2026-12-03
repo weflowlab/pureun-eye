@@ -69,7 +69,7 @@ export const vascular: Disease = {
       },
       {
         title: "동맥경화 · 심혈관 질환",
-        desc: "혈전이 떨어져 나가 망막 동맥을\n막을 수 있습니다.",
+        desc: <>혈전이 떨어져 나가 <br className="pc_block" />망막 동맥을 <br className="mo_block" />막을 수 있습니다.</>,
       },
       {
         title: "녹내장 · 고령",
@@ -114,7 +114,7 @@ export const vascular: Disease = {
     items: [
       {
         title: "안구 내 주사",
-        desc: "항혈관내피성장인자(anti-VEGF)나 스테로이드를 눈 속에 주사해 황반부종을 줄입니다.",
+        desc: <>항혈관내피성장인자(anti-VEGF)나 스테로이드를 <br className="pc_block" />눈 속에 주사해 황반부종을 줄입니다.</>,
         image: "안구 내 주사 치료",
       },
       {
@@ -124,7 +124,7 @@ export const vascular: Disease = {
       },
       {
         title: "전신 질환 관리",
-        desc: "고혈압·당뇨·고지혈증 관리가 재발과 반대쪽 눈 발생을 줄이는 데 중요합니다. 내과 진료를 함께 권해 드립니다.",
+        desc: <>고혈압·당뇨·고지혈증 관리가 재발과 반대쪽 눈 발생을 줄이는 데 중요합니다. <br className="pc_block" />내과 진료를 함께 권해 드립니다.</>,
         image: "전신 질환 관리",
       },
     ],

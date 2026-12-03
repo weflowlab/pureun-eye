@@ -1,3 +1,4 @@
+import { Fragment } from "react";
 import Image from "next/image";
 import Placeholder from "@/components/common/Placeholder";
 import ContentBlock from "@/components/diseases/common/ContentBlock";
@@ -41,8 +42,8 @@ const GROUPS: { title: string; items: RetinaEquip[] }[] = [
         category: "공초점 레이저 혈관조영",
         photoModel: "Heidelberg Spectralis HRA",
         desc: [
-          "공초점 레이저 스캐닝(Confocal laser scanning) 기술로 일반 촬영으로 보기 어려운 맥락막 혈관을 확인합니다.",
-          "삼출성 황반변성, 특발성 맥락막신생혈관, 백점증후군(White dot syndrome) 등의 진단에 활용합니다.",
+          "공초점 레이저 스캐닝(Confocal laser scanning) 기술로\n일반 촬영으로 보기 어려운 맥락막 혈관을 확인합니다.",
+          "삼출성 황반변성, 특발성 맥락막신생혈관, 백점증후군(White dot syndrome) 등의\n진단에 활용합니다.",
         ],
       },
       {
@@ -63,7 +64,7 @@ const GROUPS: { title: string; items: RetinaEquip[] }[] = [
         category: "Nd-YAG 레이저",
         photoModel: "Ellex Ultra Q Nd-YAG laser",
         desc: [
-          "눈의 앞부분뿐 아니라 뒷부분(유리체)까지 Nd-YAG 레이저 치료가 가능하도록 설계된 장비입니다.",
+          "눈의 앞부분뿐 아니라 뒷부분(유리체)까지 Nd-YAG 레이저 치료가 가능하도록\n설계된 장비입니다.",
           "바이스링(Weiss ring)이 있는 비문증 환자의 레이저 치료에 활용합니다.",
         ],
       },
@@ -92,7 +93,7 @@ const GROUPS: { title: string; items: RetinaEquip[] }[] = [
         photoModel: "LUMERA700",
         desc: [
           "유리체절제술 등 망막 수술에 사용하는 고배율 수술 현미경입니다.",
-          "자동 초점 심도 조절(Depth of Focus), 세극등(Slit lamp) 기능으로 안정적인 수술 시야를 제공합니다.",
+          "자동 초점 심도 조절(Depth of Focus), 세극등(Slit lamp) 기능으로\n안정적인 수술 시야를 제공합니다.",
         ],
       },
     ],
@@ -136,7 +137,20 @@ export default function RetinaEquipList() {
                       <p className={styles.equipCat}>{eq.category}</p>
                       <ul className={styles.equipDesc}>
                         {eq.desc.map((d) => (
-                          <li key={d}>{d}</li>
+                          <li key={d}>
+                            {/* 문구의 "\n" 은 PC 에서만 줄바꿈 (pc_block 은 폰에서 숨으므로 앞에 띄어쓰기) */}
+                            {d.split("\n").map((line, i) => (
+                              <Fragment key={i}>
+                                {i > 0 && (
+                                  <>
+                                    {" "}
+                                    <br className="pc_block" />
+                                  </>
+                                )}
+                                {line}
+                              </Fragment>
+                            ))}
+                          </li>
                         ))}
                       </ul>
                     </div>

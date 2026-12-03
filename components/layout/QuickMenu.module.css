@@ -212,11 +212,14 @@
   }
 }
 
-/* 모바일: 햄버거 메뉴(GnbMenu)와 같은 파란색 (#0064a8 → #003b73). PC는 남색 그대로 */
-@media screen and (max-width: 1210px) {
-  .toggleBtn,
-  .toggleBtn:hover { background: linear-gradient(160deg, #0064a8 0%, #003b73 100%); box-shadow: 0 8px 20px #003b7333; }
-  .icon { color: #005a9e; }
-  .primary .icon { color: #fff; background: linear-gradient(160deg, #0064a8 0%, #003b73 100%); }
-  .primary .label { color: #005a9e; }
-}
+/* 전체 메뉴(GnbMenu)와 같은 파란색 (#0064a8 → #003b73, PC · 모바일 같은 색) */
+.toggleBtn { background: linear-gradient(160deg, #0064a8 0%, #003b73 100%); box-shadow: 0 8px 20px #003b7333; }
+.toggleBtn:hover { background: linear-gradient(160deg, #005796 0%, #00305f 100%); }
+.icon { color: #005a9e; }
+.item:not(.brand):hover .icon { background: #005a9e; }
+.item:hover .label { color: #005a9e; }
+.primary .icon { color: #fff; background: linear-gradient(160deg, #0064a8 0%, #003b73 100%); }
+.primary .label { color: #005a9e; }
+.closeBtn:hover,
+.topBtn { color: #005a9e; }
+.topBtn:hover { color: #fff; background: #005a9e; border-color: #005a9e; }

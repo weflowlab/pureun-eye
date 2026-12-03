@@ -113,17 +113,17 @@ export const diabetic: Disease = {
     items: [
       {
         title: "안구 내 주사",
-        desc: "항혈관내피성장인자(anti-VEGF) 주사로 황반부종과 신생혈관을 줄입니다.",
+        desc: <>항혈관내피성장인자(anti-VEGF) 주사로 <br className="pc_block" />황반부종과 신생혈관을 줄입니다.</>,
         image: "안구 내 주사 치료",
       },
       {
         title: "범망막 레이저 광응고술",
-        desc: "혈액이 부족한 망막에 레이저를 시행해 신생혈관이 자라는 것을 막습니다.",
+        desc: <>혈액이 부족한 망막에 레이저를 시행해 <br className="pc_block" />신생혈관이 자라는 것을 막습니다.</>,
         image: "범망막 레이저 광응고술",
       },
       {
         title: "유리체절제술",
-        desc: "유리체출혈이 흡수되지 않거나 견인성 망막박리가 생기면 수술로 치료합니다.",
+        desc: <>유리체출혈이 흡수되지 않거나 <br className="pc_block" />견인성 망막박리가 생기면 수술로 치료합니다.</>,
         image: "유리체절제술",
       },
     ],
