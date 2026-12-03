@@ -21,11 +21,11 @@ const HISTORY = [
 // 주요 치료 질환 (망막클리닉 하위 탭)
 const FOCUS = [
   { title: "비문증", desc: "갑자기 늘어난 비문증은 망막열공의 신호일 수 있어 망막 주변부까지 확인합니다.", href: "/retina/floaters" },
-  { title: "망막박리", desc: "망막이 떨어지는 응급 질환으로, 빠른 진단과 수술이 시력을 지킵니다.", href: "/retina/detachment" },
+  { title: "망막박리", desc: <>망막이 떨어지는 응급 질환으로, <br className="mo_block" />빠른 진단과 수술이 시력을 지킵니다.</>, href: "/retina/detachment" },
   { title: "망막혈관질환", desc: "망막 혈관이 막혀 생긴 부종과 출혈을 주사·레이저로 치료합니다.", href: "/retina/vascular" },
-  { title: "포도막염", desc: "눈 속 염증을 빠르게 가라앉히고 재발과 합병증을 관리합니다.", href: "/retina/uveitis" },
+  { title: "포도막염", desc: <>눈 속 염증을 빠르게 가라앉히고 <br className="mo_block" />재발과 합병증을 관리합니다.</>, href: "/retina/uveitis" },
   { title: "당뇨망막병증", desc: "당뇨로 손상된 망막 혈관을 단계별로 치료하고 정기적으로 관리합니다.", href: "/retina/diabetic" },
-  { title: "황반변성", desc: "중심 시력을 담당하는 황반을 정밀 검사와 꾸준한 치료로 지켜갑니다.", href: "/retina/macular" },
+  { title: "황반변성", desc: <>중심 시력을 담당하는 황반을 <br className="mo_block" />정밀 검사와 꾸준한 치료로 지켜갑니다.</>, href: "/retina/macular" },
 ];
 
 // 망막클리닉 의료진 (lib/doctors.ts 공통 데이터, 사진은 추후 교체)
@@ -54,8 +54,8 @@ export default function BoimPage() {
           <br />
           푸른안과는 2001년 개원 이래 전북 지역 망막 환자 진료에 힘써 왔습니다.{" "}
           <br className="pc_block" />
-          BOIM은 매년 400례 이상의 망막 수술을 시행하며, 치료 시기를 놓치면 시력을 잃을 수 있는{" "}
-          <br className="pc_block" />
+          BOIM은 매년 400례 이상의 망막 수술을 시행하며, <br className="mo_block" />
+          치료 시기를 놓치면 시력을 잃을 수 있는 <br />
           중증 망막 질환을 가까운 곳에서 진료받으실 수 있도록 노력하고 있습니다.
         </VerticalInfoBox>
 
@@ -91,7 +91,12 @@ export default function BoimPage() {
 
       {/* 주요 치료 질환 */}
       <ContentBlock tone="gray">
-        <SectionHead first title="주요 치료 질환" sub="치료하지 않으면 시력을 잃을 수 있는 중증 망막 질환을 진료합니다." />
+        <SectionHead first title="주요 치료 질환" sub={
+            <>
+              치료하지 않으면 시력을 잃을 수 있는 <br className="mo_block" />
+              중증 망막 질환을 진료합니다.
+            </>
+          } />
         <div className={`${styles.secBody} ${styles.cardGrid}`}>
           {FOCUS.map((f, i) => (
             <Link key={f.title} href={f.href} className={styles.card} suppressHydrationWarning data-aos="fade-up" data-aos-delay={i * 100} data-aos-duration="1500">
@@ -105,7 +110,12 @@ export default function BoimPage() {
 
       {/* 의료진 */}
       <ContentBlock>
-        <SectionHead first title="망막클리닉 의료진" sub="망막 전문 의료진이 진단부터 수술, 경과 관찰까지 함께합니다." />
+        <SectionHead first title="망막클리닉 의료진" sub={
+            <>
+              망막 전문 의료진이 진단부터 <br className="mo_block" />
+              수술, 경과 관찰까지 함께합니다.
+            </>
+          } />
         <div className={`${styles.secBody} ${styles.doctorGrid}`}>
           {RETINA_DOCTORS.map((d, i) => (
             <div key={d.slug} className={styles.doctor} suppressHydrationWarning data-aos="fade-up" data-aos-delay={i * 100} data-aos-duration="1500">

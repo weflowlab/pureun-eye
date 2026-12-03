@@ -456,35 +456,55 @@
   .careImgCaption {
     font-size: 17px;
   }
+  /* 관리 일정: PC처럼 가로 타임라인을 흰 상자에 담고, 폭이 모자라면 옆으로 밀어서 본다 */
   .schedule {
-    margin-top: 44px;
+    margin-top: 16px; /* 위 수술 전 · 후 카드 사이 간격(.careWide gap)과 같게 */
+    padding: 26px 0 22px;
+    background: #fff;
+    border: 1px solid #e6ebf3;
+    border-radius: 20px;
   }
   .scheduleList {
-    grid-template-columns: minmax(0, 1fr);
-    margin-top: 16px;
+    grid-template-columns: none;
+    grid-auto-columns: 128px;
+    grid-auto-flow: column;
+    justify-content: safe center;
+    margin-top: 20px;
+    padding: 0 12px 4px;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scroll-padding: 0 12px;
+    scrollbar-width: none;
   }
+  .scheduleList::-webkit-scrollbar {
+    display: none;
+  }
+  /* 가로선: 목록 전체 선(::before)은 스크롤과 따로 놀아서, 항목마다 다음 항목까지 잇는 선으로 */
   .scheduleList::before {
     display: none;
   }
   .scheduleList li {
-    display: grid;
-    grid-template-columns: 48px minmax(0, 1fr);
-    column-gap: 16px;
-    padding: 12px 0;
-    text-align: left;
+    padding: 0 8px;
+    scroll-snap-align: start;
+  }
+  .scheduleList li:not(:last-child)::after {
+    position: absolute;
+    top: 28px;
+    left: 50%;
+    width: 100%;
+    height: 1px;
+    background: #d3e1f5;
+    content: "";
   }
   .schIcon {
-    width: 48px;
-    height: 48px;
-    margin: 0;
-    border: 0;
-    grid-row: 1 / span 2;
+    position: relative;
+    z-index: 1;
   }
   .schWhen {
-    margin-top: 4px;
+    font-size: 15px;
   }
   .schText {
-    margin-top: 2px;
+    font-size: 13px;
   }
 }
 
@@ -504,6 +524,24 @@
   }
   .cards4.cards4 {
     display: flex;
+  }
+  /* 수술대상 카드: 폰에서는 질환 페이지 카드처럼 가로 슬라이드 (화면 끝까지 넘겨 보이게, 한 장씩 멈춤) */
+  .tiles.tiles {
+    display: flex;
+    gap: 12px;
+    margin: 0 -5.556%;
+    padding: 0 5.556% 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 5.556%;
+    scrollbar-width: none;
+  }
+  .tiles::-webkit-scrollbar {
+    display: none;
+  }
+  .tiles.tiles > li {
+    flex: 0 0 min(78%, 300px);
+    scroll-snap-align: start;
   }
   .figBox {
     aspect-ratio: 4 / 3;

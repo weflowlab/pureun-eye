@@ -147,3 +147,9 @@
   .tabShort { display: inline; }
   .playBtn { width: 34px; height: 34px; }
 }
+
+/* 세로 화면: 히어로 영상 카드가 영상 비율로 줄어 그 아래 여백(카드 안쪽 여백 --gap-max)이 이미 있으므로,
+   여기 위 여백을 더하지 않아 영상 위·아래 여백이 같게 한다 (HeroSection.module.css) */
+@media screen and (max-width: 1210px) and (orientation: portrait) {
+  .section { padding-top: 0; }
+}

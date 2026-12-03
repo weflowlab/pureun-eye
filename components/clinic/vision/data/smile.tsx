@@ -17,7 +17,12 @@ export const SMILE: Procedure = {
   intro: {
     line1: "각막 절편 없이,",
     line2: "2mm로 끝내는 시력교정",
-    desc: "펨토초 레이저(VisuMax)로 각막 속에 얇은 렌티큘을 만들고 2mm 안팎의 작은 절개로 꺼냅니다. 각막 표면과 신경을 최대한 보존해 건조증과 외부 충격에 강한 시력교정수술입니다.",
+    desc: (
+      <>
+        펨토초 레이저(VisuMax)로 각막 속에 얇은 렌티큘을 만들고 2mm 안팎의 작은 절개로 꺼냅니다. <br className="mo_block" />
+        각막 표면과 신경을 최대한 보존해 건조증과 외부 충격에 강한 시력교정수술입니다.
+      </>
+    ),
     image: "스마일라식 대표 이미지",
     imageFit: "contain",
     cta: { label: "스마일라식 상담 예약", href: "/contact/online" },
@@ -29,7 +34,12 @@ export const SMILE: Procedure = {
   },
   candidates: {
     title: "이런 분들이 *많이 찾습니다*",
-    sub: "라식의 빠른 회복과 라섹의 안정성을 함께 원하는 분에게 먼저 권합니다.",
+    sub: (
+      <>
+        라식의 빠른 회복과 라섹의 안정성을 <br className="mo_block" />
+        함께 원하는 분에게 먼저 권합니다.
+      </>
+    ),
     items: [
       {
         icon: <ShieldCheck size={ICON} aria-hidden />,
@@ -119,7 +129,12 @@ export const SMILE: Procedure = {
   },
   equipment: {
     title: "검사부터 수술까지, *장비*",
-    sub: "검사 장비로 방법과 도수를 결정하고, 레이저 장비로 교정합니다.",
+    sub: (
+      <>
+        검사 장비로 방법과 도수를 결정하고, <br className="mo_block" />
+        레이저 장비로 교정합니다.
+      </>
+    ),
     items: [
       { role: "수술 장비", name: "펨토초 레이저", model: "VisuMax" },
       { role: "검사 장비", name: "각막지형도 검사", model: "Orbscan" },
@@ -147,7 +162,7 @@ export const SMILE: Procedure = {
     ],
   },
   aftercare: {
-    title: "스마일라식 전후, *이것만은 지켜 주세요*",
+    title: "스마일라식 전후,\n*이것만은 지켜 주세요*",
     sub: "수술 결과는 수술 후 관리까지 포함해 완성됩니다.",
     image: "수술 후 검진 사진",
     imageTag: "수술 후 관리",
@@ -164,10 +179,10 @@ export const SMILE: Procedure = {
     ],
     schedule: [
       { icon: <BedDouble size={22} aria-hidden />, when: "당일", text: "충분한 휴식" },
-      { icon: <Stethoscope size={22} aria-hidden />, when: "1일", text: "검진 · 세안 가능 · 가벼운 운동" },
+      { icon: <Stethoscope size={22} aria-hidden />, when: "1일", text: "검진 · 세안 가능\n가벼운 운동" },
       { icon: <Smile size={22} aria-hidden />, when: "2주", text: "검진 · 눈 화장 가능" },
-      { icon: <Waves size={22} aria-hidden />, when: "1개월", text: "검진 · 수영 · 격한 운동 가능" },
-      { icon: <Contact size={22} aria-hidden />, when: "3~6개월", text: "검진 · 시력 안정 확인" },
+      { icon: <Waves size={22} aria-hidden />, when: "1개월", text: "검진 · 수영\n격한 운동 가능" },
+      { icon: <Contact size={22} aria-hidden />, when: "3~6개월", text: "검진\n시력 안정 확인" },
     ],
   },
   trust: VISION_TRUST,

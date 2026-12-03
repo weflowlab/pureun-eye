@@ -28,9 +28,9 @@
 /* 스크롤 시 배경이 글자보다 천천히 내려감 (지원 브라우저만) */
 @supports (animation-timeline: scroll()) {
   .bg {
-    /* 내려가는 만큼 위로 늘려 빈 띠가 안 보이게 (높이도 같이 늘려야 아래가 비지 않음) */
-    top: -120px !important;
-    height: calc(100% + 120px) !important;
+    /* 배경은 배너 칸 그대로 두고 스크롤에 따라 아래로만 밀어 준다 (스크롤 s 만큼 내려가면 배경은 s/4 내려감).
+       위에 생기는 빈 띠(0 ~ s/4)는 이미 화면 위로 올라간 부분(0 ~ s)이라 보이지 않는다.
+       예전처럼 위로 120px 늘려 깔면 사진 맨 위 120px 가 늘 가려져, 이 효과를 지원하는 크롬에서만 머리·간판이 잘렸다 */
     animation: parallax linear both;
     animation-timeline: scroll(root);
     animation-range: 0 480px;

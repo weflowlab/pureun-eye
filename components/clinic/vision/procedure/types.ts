@@ -47,6 +47,7 @@ export type Procedure = {
     imageCaption?: string;
     pre: { icon: ReactNode; text: string }[];
     post: { icon: ReactNode; text: string }[];
+    /** text 의 "\n" 은 줄바꿈 */
     schedule?: { icon: ReactNode; when: string; text: string }[];
   };
   /** 신뢰 포인트 (남색 띠) */

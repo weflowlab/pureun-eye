@@ -22,6 +22,7 @@ type PhotoKey =
   | "consult-01" // 상담 장면 (유리 너머)
   | "consult-02" // 상담 장면 (안구 모형 설명)
   | "smile-hero" // 스마일라식 장비 (ZEISS VisuMax, 병원 제공 제품 사진)
+  | "lasek-surface" // 라섹 수술 원리 (AI 3D 그림, 2026-12-03)
   | "lasek-hero" // 라섹 장비 (Alcon EX500 엑시머 레이저, 병원 제공 제품 사진 675px)
   | "eye-cross-section" // 정상 눈의 단면 (AI 3D 그림, 2026-12-02)
   // ↓ AI 3D 설명 그림 (docs/image-prompts.md 1~6번, 원본 ~/Desktop/pureun-photos/3d)
@@ -70,14 +71,14 @@ const BANNER_BY_GROUP: Record<string, PhotoKey> = {
  */
 const FOCUS: Partial<Record<PhotoKey, string>> = {
   "exterior-autumn": "50% 22%",
-  "exterior-sign": "50% 12%",
+  "exterior-sign": "40% 0%", // 간판 윗부분까지 보이게 맨 위 기준, 폰처럼 좁은 칸에서 간판 왼쪽 끝까지 들어오게 가로 40%
   "exterior-front": "50% 0%",
   "team-sofa": "50% 35%",
   "team-desk": "50% 40%",
   // 상단 배너처럼 아주 넓은 칸에 들어가는 사람 사진: 얼굴이 잘리지 않게 위쪽을 남긴다
   "doctor-cha-dong-min-clinic-2": "50% 28%",
   "doctor-kim-han-gyu-clinic": "50% 32%",
-  "exam-02": "50% 30%",
+  "exam-02": "30% 30%", // 왼쪽 두 사람(검사받는 분 · 직원)이 가운데 오게
   "consult-02": "50% 35%",
   "consult-01": "50% 35%",
 };
@@ -105,8 +106,8 @@ const RULES: [RegExp, PhotoKey][] = [
   [/^의료진$/, "team-sofa"],
   // 메인 대표 치료 슬라이드 (스톡 없이: 수술은 수술 장면, 질환은 3D 설명 그림)
   [/^스마일라식$/, "smile-lenticule"],
-  [/^라섹$/, "doctor-yoon-sang-won-clinic-2"],
-  [/^백내장 수술$/, "doctor-park-young-myoung-surgery"],
+  [/^라섹$/, "lasek-surface"], // docs/image-prompts.md 12번
+  [/^백내장 수술$/, "lens-cataract"],
   [/^인공수정체 탈구$/, "iol-dislocated"],
   [/^망막박리$/, "rd-rhegmatogenous"],
   [/^당뇨망막병증$/, "fundus-npdr"],

@@ -35,8 +35,7 @@ export const detachment: Disease = {
         title: "견인성",
         desc: (
           <>
-            당뇨망막병증 등으로 생긴 막이{" "}
-            <br className="pc_block" />
+            당뇨망막병증 등으로 생긴 막이 <br />
             망막을 잡아당겨 떨어집니다.
           </>
         ),
@@ -46,8 +45,7 @@ export const detachment: Disease = {
         title: "삼출성",
         desc: (
           <>
-            열공 없이 염증·종양 등으로{" "}
-            <br className="pc_block" />
+            열공 없이 염증·종양 등으로 <br />
             망막 아래에 액체가 고여 떨어집니다.
           </>
         ),

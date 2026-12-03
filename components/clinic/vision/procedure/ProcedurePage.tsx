@@ -29,7 +29,20 @@ function lines(text: string) {
 function Head({ title, sub, light }: { title: string; sub?: ReactNode; light?: boolean }) {
   return (
     <div className={`${ds.head} ${light ? ds.light : ""}`} suppressHydrationWarning data-aos="fade-up">
-      <h3 className={ds.title}>{rich(title)}</h3>
+      {/* 제목의 "\n" 은 폰에서만 줄바꿈 (mo_block 은 앞에 띄어쓰기가 있어야 PC 에서 붙어 보이지 않는다) */}
+      <h3 className={ds.title}>
+        {title.split("\n").map((part, i) => (
+          <Fragment key={i}>
+            {i > 0 && (
+              <>
+                {" "}
+                <br className="mo_block" />
+              </>
+            )}
+            {rich(part)}
+          </Fragment>
+        ))}
+      </h3>
       {sub && <p className={ds.sub}>{sub}</p>}
     </div>
   );
@@ -251,7 +264,7 @@ export default function ProcedurePage({ d }: { d: Procedure }) {
                   <li key={s.when} suppressHydrationWarning data-aos="fade-up" data-aos-delay={i * 60}>
                     <span className={pr.schIcon}>{s.icon}</span>
                     <p className={pr.schWhen}>{s.when}</p>
-                    <p className={pr.schText}>{s.text}</p>
+                    <p className={pr.schText}>{lines(s.text)}</p>
                   </li>
                 ))}
               </ol>

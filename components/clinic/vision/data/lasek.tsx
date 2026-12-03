@@ -14,7 +14,7 @@ export const LASEK: Procedure = {
   path: "/vision/lasek",
   description: (
     <>
-      절편 없이 상피만 걷어내고 <br className="pc_block" />
+      절편 없이 상피만 걷어내고 <br />
       각막 표면을 교정하는 시력교정수술
     </>
   ),
@@ -23,7 +23,8 @@ export const LASEK: Procedure = {
     line2: "보수적이고 안전한 라섹",
     desc: (
       <>
-        각막의 가장 앞쪽에 있는 상피만 분리한 후 레이저를 조사하여
+        각막의 가장 앞쪽에 있는 상피만 분리한 후 <br className="mo_block" />
+        레이저를 조사하여
         <br />
         근시 · 난시를 교정하는 수술 방법입니다.
       </>
@@ -81,11 +82,21 @@ export const LASEK: Procedure = {
       ["잔여 각막", "가장 많음", "많음", "절편만큼 적음"],
       ["각막 혼탁(haze)", "드묾, 예방 도포", "드묾, 예방 도포", "없음"],
     ],
-    note: "※ 표의 내용은 일반적인 기준이며, 개인의 검사 결과에 따라 달라질 수 있습니다.",
+    note: (
+      <>
+        ※ 표의 내용은 일반적인 기준이며, <br className="mo_block" />
+        개인의 검사 결과에 따라 달라질 수 있습니다.
+      </>
+    ),
   },
   equipment: {
     title: "검사부터 수술까지, *장비*",
-    sub: "검사 장비로 방법과 도수를 결정하고, 레이저 장비로 교정합니다.",
+    sub: (
+      <>
+        검사 장비로 방법과 도수를 결정하고, <br className="mo_block" />
+        레이저 장비로 교정합니다.
+      </>
+    ),
     items: [
       { role: "레이저 장비", name: "엑시머 레이저", model: "Allegretto EX500" },
       { role: "수술 장비", name: "펨토초 레이저", model: "VisuMax" },
@@ -108,7 +119,7 @@ export const LASEK: Procedure = {
     ],
   },
   aftercare: {
-    title: "라섹 전후, *이것만은 지켜 주세요*",
+    title: "라섹 전후,\n*이것만은 지켜 주세요*",
     sub: "수술 결과는 수술 후 관리까지 포함해 완성됩니다.",
     pre: [
       { icon: <Glasses size={18} aria-hidden />, text: "소프트렌즈 3일, 하드렌즈 7일 착용 중단" },
@@ -122,10 +133,10 @@ export const LASEK: Procedure = {
     ],
     schedule: [
       { icon: <BedDouble size={22} aria-hidden />, when: "당일", text: "충분한 휴식" },
-      { icon: <Activity size={22} aria-hidden />, when: "3~4일", text: "보호렌즈 제거 · 상피 재생" },
+      { icon: <Activity size={22} aria-hidden />, when: "3~4일", text: "보호렌즈 제거\n상피 재생" },
       { icon: <Droplets size={22} aria-hidden />, when: "1주", text: "세안 · 화장 주의" },
       { icon: <Waves size={22} aria-hidden />, when: "1개월", text: "수영 가능" },
-      { icon: <Contact size={22} aria-hidden />, when: "3~6개월", text: "자외선 차단 · 시력 안정 확인" },
+      { icon: <Contact size={22} aria-hidden />, when: "3~6개월", text: "자외선 차단\n시력 안정 확인" },
     ],
   },
   trust: VISION_TRUST,

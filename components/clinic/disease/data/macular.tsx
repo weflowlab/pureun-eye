@@ -28,7 +28,8 @@ export const macular: Disease = {
       <>
         황반변성은 나이가 들며 생기는 대표적인 실명 원인 질환으로,{" "}
         <br className="pc_block" />
-        일찍 발견해 치료를 시작할수록 시력을 지키는 데 유리합니다.
+        일찍 발견해 치료를 시작할수록 시력을 <br className="mo_block" />
+        지키는 데 유리합니다.
       </>,
     ],
     images: ["정상 시야", "황반변성 시야"],
@@ -53,12 +54,12 @@ export const macular: Disease = {
       {
         label: "건성 황반변성",
         title: "건성",
-        desc: "황반에 노폐물(드루젠)이 쌓이며 천천히 진행합니다.",
+        desc: "황반에 노폐물(드루젠)이 쌓이며\n천천히 진행합니다.",
       },
       {
         label: "습성 황반변성",
         title: "습성",
-        desc: "비정상 혈관에서 출혈·누출이 생겨 빠르게 나빠집니다.",
+        desc: "비정상 혈관에서 출혈·누출이 생겨\n빠르게 나빠집니다.",
       },
     ],
   },
@@ -85,7 +86,7 @@ export const macular: Disease = {
       { title: "산동 안저검사", desc: "드루젠·출혈 등 황반 상태를 살핍니다." },
       {
         title: "OCT · OCT 혈관조영",
-        desc: "황반 단면과 신생혈관을 조영제 없이 확인합니다.",
+        desc: "황반 단면과 신생혈관을\n조영제 없이 확인합니다.",
       },
       {
         title: "형광 · ICG 혈관조영",
@@ -95,7 +96,7 @@ export const macular: Disease = {
   },
   treatment: {
     title: "황반변성은 *어떻게 치료하나요?*",
-    sub: "건성은 진행을 늦추는 관리가, 습성은 신생혈관을 억제하는 치료가 중심입니다.",
+    sub: "건성은 진행을 늦추는 관리가,\n습성은 신생혈관을 억제하는 치료가 중심입니다.",
     items: [
       {
         title: "건성 황반변성",
@@ -127,14 +128,20 @@ export const macular: Disease = {
       body: (
         <>
           <ol>
-            <li>평소 쓰는 돋보기·안경을 쓰고 30cm 거리에서 봅니다.</li>
+            <li>
+              평소 쓰는 돋보기·안경을 쓰고 <br className="mo_block" />
+              30cm 거리에서 봅니다.
+            </li>
             <li>한쪽 눈을 가리고 가운데 점을 바라봅니다.</li>
-            <li>선이 휘거나 끊기거나, 비어 보이는 칸이 있는지 확인합니다.</li>
+            <li>
+              선이 휘거나 끊기거나, <br className="mo_block" />
+              비어 보이는 칸이 있는지 확인합니다.
+            </li>
             <li>반대쪽 눈도 같은 방법으로 확인합니다.</li>
           </ol>
           <p>
             <CircleAlert size={22} strokeWidth={2} aria-hidden />
-            이상이 보이면 가능한 한 빨리 검사를 받으세요.
+            이상이 보이면 바로 검사를 받으세요.
           </p>
         </>
       ),

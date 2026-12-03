@@ -113,6 +113,8 @@ a.card:hover .cardMore { color: #f2f2f2; }
   line-height: 32px;
 }
 .doctorFields {
+  /* 진료 분야 줄 수가 달라도 아래 "자세히 보기" 버튼이 같은 줄에 오게 남는 높이를 채운다 */
+  flex: 1;
   margin-top: 12px;
   color: var(--color-light-grey);
   font-size: 15px;

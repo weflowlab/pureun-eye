@@ -92,7 +92,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
           </div>
           <div className={styles.introBody} suppressHydrationWarning data-aos="fade-up" data-aos-delay="100">
             {d.intro.paragraphs.map((p, i) => (
-              <p key={i}>{p}</p>
+              <p key={i}>{text(p)}</p>
             ))}
           </div>
         </div>
@@ -141,7 +141,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                   <li key={`${dup}-${s.title}`} aria-hidden={dup === 1 || undefined}>
                     <Pic label={`${s.title} 이미지`} aspectRatio="345 / 225" />
                     <p className={styles.symTitle}>{s.title}</p>
-                    {s.desc && <p className={styles.symDesc}>{s.desc}</p>}
+                    {s.desc && <p className={styles.symDesc}>{text(s.desc)}</p>}
                   </li>
                 )),
               )}
@@ -165,7 +165,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                 <li key={c.title} suppressHydrationWarning data-aos="fade-up" data-aos-delay={i * 60}>
                   <span className={styles.causeNo}>{String(i + 1).padStart(2, "0")}</span>
                   <p className={styles.itemTitle}>{c.title}</p>
-                  {c.desc && <p className={styles.itemDesc}>{c.desc}</p>}
+                  {c.desc && <p className={styles.itemDesc}>{text(c.desc)}</p>}
                 </li>
               ))}
             </ol>
@@ -187,7 +187,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                   <div>
                     <span className={styles.stepNo}>Step {String(i + 1).padStart(2, "0")}</span>
                     <p className={styles.stackTitle}>{s.title}</p>
-                    {s.desc && <p className={styles.itemDesc}>{s.desc}</p>}
+                    {s.desc && <p className={styles.itemDesc}>{text(s.desc)}</p>}
                   </div>
                 </li>
               ))}
@@ -202,7 +202,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
           <div className={styles.inner}>
             <Head title={d.process.title} sub={d.process.sub} />
             <ProcessSteps
-              steps={d.process.steps}
+              steps={d.process.steps.map((s) => ({ ...s, desc: s.desc && text(s.desc) }))}
               images={d.process.steps.map((s) => (
                 <Pic key={s.title} label={s.title} aspectRatio="525 / 332" />
               ))}
@@ -222,7 +222,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                   {t.image && <Pic label={t.image} aspectRatio="16 / 10" />}
                   <div className={styles.cardBody}>
                     <p className={styles.itemTitle}>{t.title}</p>
-                    {t.desc && <p className={styles.itemDesc}>{t.desc}</p>}
+                    {t.desc && <p className={styles.itemDesc}>{text(t.desc)}</p>}
                   </div>
                 </div>
               ))}
@@ -246,12 +246,12 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
               </div>
             )}
             {x.items && (
-              <ul className={styles.tiles}>
+              <ul className={`${styles.tiles} ${styles.tipTiles}`}>
                 {x.items.map((t, i) => (
                   <li key={t.title} suppressHydrationWarning data-aos="fade-up" data-aos-delay={(i % 3) * 80}>
                     {t.icon && <span className={styles.tileIcon}>{t.icon}</span>}
                     <p className={styles.itemTitle}>{t.title}</p>
-                    {t.desc && <p className={styles.itemDesc}>{t.desc}</p>}
+                    {t.desc && <p className={styles.itemDesc}>{text(t.desc)}</p>}
                   </li>
                 ))}
               </ul>

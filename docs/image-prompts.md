@@ -25,7 +25,7 @@ centered composition with generous margins, color palette: natural eye tones wit
 
 ---
 
-## 1. 눈 단면 (라섹 · 공통)
+## 1. 눈 단면 (공통)
 
 **파일명** `eye-cross-section.webp` — 라벨 `정상 눈의 단면 이미지`
 
@@ -203,6 +203,16 @@ fine suture threads anchored to the white sclera wall on each side (scleral fixa
 ```
 Same eye, same angle and lighting, only change: a brand-new transparent intraocular lens with curved haptics sitting
 centered behind the iris, with a small corneal incision at the top edge where the old lens was removed, 16:10
+```
+
+## 12. 라섹 수술 원리 (메인 TREATMENT 라섹 카드) — 2번 스마일라식 그림과 같은 느낌으로
+
+**파일명** `lasek-surface.webp` — 라벨 `라섹` (2026-12-03 적용)
+
+```
+Extreme close-up 3D render of a human cornea during LASEK surface laser vision correction: the thin outermost
+epithelial layer gently peeled aside, a soft beam of excimer laser light reshaping the exposed corneal surface
+directly, no flap and no incision, translucent blue-tinted cornea, macro medical illustration style, 16:10
 ```
 
 ---

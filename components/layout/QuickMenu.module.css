@@ -133,7 +133,6 @@
   box-shadow: 0 8px 20px #152c6b33;
   transition: width 0.3s, background 0.3s, opacity 0.3s;
 }
-.toggleBtn svg { transform: translateY(2px); } /* 화살표가 가운데보다 살짝 위로 보여 보정 */
 .toggleBtn:hover {
   width: 40px;
   background: #0f2152;
@@ -211,4 +210,13 @@
     width: 46px;
     height: 46px;
   }
+}
+
+/* 모바일: 햄버거 메뉴(GnbMenu)와 같은 파란색 (#0064a8 → #003b73). PC는 남색 그대로 */
+@media screen and (max-width: 1210px) {
+  .toggleBtn,
+  .toggleBtn:hover { background: linear-gradient(160deg, #0064a8 0%, #003b73 100%); box-shadow: 0 8px 20px #003b7333; }
+  .icon { color: #005a9e; }
+  .primary .icon { color: #fff; background: linear-gradient(160deg, #0064a8 0%, #003b73 100%); }
+  .primary .label { color: #005a9e; }
 }

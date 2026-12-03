@@ -479,8 +479,8 @@
   .stack li { position: static; grid-template-columns: 96px minmax(0, 1fr); gap: 16px; margin-bottom: 14px; padding: 16px; border-radius: 18px; }
   .stackImg { border-radius: 12px; }
   .stackImg > div { aspect-ratio: 1 / 1 !important; }
-  .stackTitle { margin-top: 4px; font-size: 18px; }
-  .stack .itemDesc { margin-top: 6px; font-size: 14px; }
+  .stackTitle { margin-top: 8px; font-size: 18px; } /* 위 STEP 번호와 너무 붙지 않게 */
+  .stack .itemDesc { margin-top: 8px; font-size: 14px; }
   .stepNo { font-size: 13px; }
   /* 수술 과정 사진도 조금 작게 */
   /* 정의 그림: 사진은 둥근 사각, 라벨은 사진 아래 가운데 둥근 사각 태그, 설명은 작게 */
@@ -507,3 +507,27 @@
 .pic img { object-fit: cover; }
 .contain { background: #fff; }
 .contain img { object-fit: contain; padding: 6%; }
+
+/* 폰: 자가 진단(암슬러 격자) 상자 글씨를 본문 크기에 맞추고, 생활 습관 카드는 제목이 한 줄에 들어가게 가로 슬라이드로
+   (2열이면 "혈압 · 콜레스테롤 관리" 같은 제목이 두 줄로 꺾인다) */
+@media screen and (max-width: 768px) {
+  .extra > div:first-child { margin: 0 auto; } /* 암슬러 격자 그림 가운데 */
+  .extraBody { font-size: 15px; line-height: 1.65; }
+  .extraBody ol li { padding-left: 40px; }
+  .extraBody ol li + li { margin-top: 14px; }
+  .extraBody ol li::before { top: 0; width: 26px; height: 26px; font-size: 13px; }
+  .extraBody > p { margin-top: 22px; padding-top: 18px; }
+  .tipTiles.tipTiles {
+    display: flex;
+    gap: 12px;
+    margin: 0 -5.556%;
+    padding: 0 5.556% 8px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding: 0 5.556%;
+    scrollbar-width: none;
+  }
+  .tipTiles::-webkit-scrollbar { display: none; }
+  .tipTiles > li { flex: 0 0 min(78%, 300px); scroll-snap-align: start; }
+  .tipTiles .itemTitle { white-space: nowrap; }
+}

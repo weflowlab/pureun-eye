@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useState, type CSSProperties, type RefObject } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { HOURS, MENU, SITE, isExternalHref, pageHref } from "@/lib/site";
 import { getLenis } from "./Providers";
 import { lockScroll } from "@/lib/scrollLock";
@@ -16,8 +17,17 @@ type Props = {
 
 /** 전체 메뉴: PC는 위에서 내려오는 풀스크린, 1210px 이하는 우측 슬라이드 */
 export default function GnbMenu({ open, onClose, anchorRef }: Props) {
-  // 모바일 아코디언: 펼친 대메뉴
-  const [expanded, setExpanded] = useState<string | null>(null);
+  // 지금 보고 있는 페이지 (메뉴에 표시)
+  const pathname = usePathname();
+  const isCurrent = (href: string) => pathname === href || pathname.startsWith(`${href}/`);
+  const currentGroup = MENU.find((g) => g.pages.some((p) => isCurrent(pageHref(g, p))))?.slug ?? null;
+  // 모바일 아코디언: 펼친 대메뉴. 메뉴를 열 때마다 지금 보고 있는 대메뉴를 펼쳐 둔다
+  const [expanded, setExpanded] = useState<string | null>(currentGroup);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) setExpanded(currentGroup);
+  }
   // 닫기 버튼 위치 (햄버거 중심, 패널 우측 기준)
   const [xPos, setXPos] = useState<CSSProperties>();
 
@@ -117,6 +127,8 @@ export default function GnbMenu({ open, onClose, anchorRef }: Props) {
                           target={p.external && isExternalHref(p.external) ? "_blank" : undefined}
                           onClick={onClose}
                           tabIndex={open ? 0 : -1}
+                          className={isCurrent(pageHref(g, p)) ? styles.current : undefined}
+                          aria-current={isCurrent(pageHref(g, p)) ? "page" : undefined}
                         >
                           {p.label}
                         </Link>

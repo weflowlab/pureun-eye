@@ -167,8 +167,9 @@
   }
   .cont {
     justify-content: space-between;
-    width: 86%;
-    margin: 0 7%;
+    /* 본문 칸(태블릿·모바일 90%)과 좌우 끝을 맞춘다 */
+    width: 90%;
+    margin: 0 5%;
   }
   .mGnb {
     display: flex;

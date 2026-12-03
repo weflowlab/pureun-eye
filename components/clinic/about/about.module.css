@@ -45,7 +45,8 @@
 .slotWrap { display: inline-flex; flex-wrap: wrap; justify-content: center; gap: 4px; }
 .slot {
   display: inline-block;
-  padding: 4px 10px;
+  /* 한글 글자는 줄 상자 안에서 아래로 치우쳐 그려져, 위 여백을 1px 줄이고 아래를 1px 늘려 칩 가운데에 맞춘다 */
+  padding: 3px 10px 5px;
   font-size: 13px;
   font-weight: 700;
   line-height: 16px;
