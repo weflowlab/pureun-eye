@@ -5,6 +5,9 @@ import { getAllPosts, getCategories } from "@/lib/payload";
 
 const SITE_URL = process.env.NEXT_PUBLIC_SERVER_URL || "https://pureun-eye.vercel.app";
 
+// 1시간 — 주기가 없으면 배포 때 한 번만 만들어져 새 글이 빠진 채로 남았다 (2026-12-03 확인). 글 저장 훅도 바로 다시 만든다
+export const revalidate = 3600;
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const [posts, categories] = await Promise.all([getAllPosts(), getCategories()]);
   const sitePages = MENU.flatMap((g) => g.pages.filter((p) => !p.external).map((p) => pageHref(g, p)));
