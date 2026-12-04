@@ -2,6 +2,8 @@
 // 구성: 빵부스러기 → [사이드 관련 글 | 제목·공유 → 목차 → 본문(슬라이드·본문) → 출처 → FAQ → 해시태그 → 상담 CTA → 면책 → 작성자 카드] → 함께 보면 좋은 콘텐츠(인기 글).
 // 데이터는 Payload(lib/payload.ts). 관리자 미리보기(draft 모드)면 초안이 보인다.
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { draftMode } from "next/headers";
 import { notFound } from "next/navigation";
 import { getAllPosts, getCategory, getClinic, getDoctor, getLatestPosts, getPopularPosts, getPost, getPostsByCategory, getPostsBySlugs } from "@/lib/payload";
@@ -39,16 +41,18 @@ export async function generateMetadata({ params }: PageProps<"/blog/[category]/[
     title: post.title,
     description: post.summary,
     alternates: { canonical: `/blog/${post.category}/${post.slug}` },
-    openGraph: {
+    // 썸네일의 1200×630 변형을 우선 사용. 없으면 로고 (shareMeta 가 넣음)
+    ...shareMeta({
       title: post.title,
       description: post.summary,
+      path: `/blog/${post.category}/${post.slug}`,
+      siteName: `${SITE.name} 웹블로그`,
       type: "article",
       publishedTime: post.publishedAt,
-      // 썸네일의 1200×630 변형을 우선 사용. 없으면 사이트 기본 OG 이미지(로고)가 쓰인다
       images: post.thumbnail
         ? [post.thumbnail.og ? { url: post.thumbnail.og, width: 1200, height: 630, alt: post.thumbnail.alt } : { url: post.thumbnail.url, alt: post.thumbnail.alt }]
         : undefined,
-    },
+    }),
   };
 }
 

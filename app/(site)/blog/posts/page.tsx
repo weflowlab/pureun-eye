@@ -1,6 +1,8 @@
 // 전체글보기 페이지 (/posts). 빵부스러기 > "전체 콘텐츠" 제목 > 카테고리 탭 > 최신순 카드 그리드 + View more
 // 탭은 각 주제 페이지(/slug)로 이동한다 (카테고리 페이지와 동일).
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { getAllPosts, getCategories } from "@/lib/payload";
 import { Breadcrumb } from "@/components/blog/ui/Breadcrumb";
 import { PageTitle } from "@/components/blog/posts/PageTitle";
@@ -15,6 +17,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "전체 콘텐츠",
   description: "모든 카테고리의 글을 최신순으로 모았습니다.",
+  ...shareMeta({ title: `전체 콘텐츠 | ${SITE.name} 웹블로그`, description: "모든 카테고리의 글을 최신순으로 모았습니다.", path: "/blog/posts", siteName: `${SITE.name} 웹블로그` }),
 };
 
 export default async function PostsPage() {

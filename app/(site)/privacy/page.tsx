@@ -2,9 +2,11 @@ import type { Metadata } from "next";
 import ContentBlock from "@/components/news/ContentBlock";
 import styles from "@/components/news/privacy.module.css";
 import { SITE } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: `개인정보처리방침 | ${SITE.name}`,
+  ...shareMeta({ title: `개인정보처리방침 | ${SITE.name}`, path: "/privacy" }),
 };
 
 /** 수집 항목 표 데이터 */

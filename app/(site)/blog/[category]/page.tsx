@@ -2,6 +2,8 @@
 // 구성: 빵부스러기 > 제목 > 탭(전체 + 모든 주제, 현재 주제 활성) > 카드 그리드 + View more
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
+import { shareMeta } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import { getCategories, getCategory, getPostsByCategory } from "@/lib/payload";
 import { Breadcrumb } from "@/components/blog/ui/Breadcrumb";
 import { PageTitle } from "@/components/blog/posts/PageTitle";
@@ -22,7 +24,13 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: PageProps<"/blog/[category]">): Promise<Metadata> {
   const { category } = await params;
   const cat = await getCategory(decodeURIComponent(category));
-  return cat ? { title: cat.name, description: cat.description } : {};
+  if (!cat) return {};
+  const path = `/blog/${cat.slug}`;
+  return {
+    title: cat.name,
+    description: cat.description,
+    ...shareMeta({ title: `${cat.name} | ${SITE.name} 웹블로그`, description: cat.description ?? undefined, path, siteName: `${SITE.name} 웹블로그` }),
+  };
 }
 
 // params 를 최상위에서 읽어 없는 카테고리는 진짜 404 상태코드를 돌려준다 (SEO).

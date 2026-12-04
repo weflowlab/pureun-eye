@@ -6,6 +6,7 @@ import ComingSoon from "@/components/sub/ComingSoon";
 import SubLayout from "@/components/sub/SubLayout";
 import { PAGES, type SearchParams } from "@/components/sub/pages";
 import { MENU, SITE, findPage } from "@/lib/site";
+import { PAGE_DESCRIPTIONS, shareMeta } from "@/lib/seo";
 
 type Params = Promise<{ group: string; page: string }>;
 type Props = { params: Params; searchParams: SearchParams };
@@ -20,10 +21,10 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { group, page } = await params;
   const found = findPage(group, page);
   if (!found) return {};
-  return {
-    title: `${found.page.label} | ${SITE.name}`,
-    description: `${SITE.name} ${found.group.label} - ${found.page.label}`,
-  };
+  const path = `/${group}/${page}`;
+  const title = `${found.page.label} | ${SITE.name}`;
+  const description = PAGE_DESCRIPTIONS[path] ?? `${SITE.name} ${found.page.label} 안내`;
+  return { title, description, alternates: { canonical: path }, ...shareMeta({ title, description, path }) };
 }
 
 /** 서브페이지 (/{대메뉴}/{하위}). 없는 메뉴는 Suspense 밖에서 notFound() 해 진짜 404 상태 코드를 돌려준다 (SEO) */

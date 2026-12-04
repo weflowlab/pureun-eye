@@ -7,6 +7,7 @@ import SubLayout from "@/components/sub/SubLayout";
 import NewsDetail from "@/components/news/NewsDetail";
 import { getNotice, getNotices } from "@/lib/notices";
 import { SITE } from "@/lib/site";
+import { shareMeta } from "@/lib/seo";
 
 type Props = { params: Promise<{ id: string }> };
 
@@ -16,8 +17,12 @@ export async function generateStaticParams() {
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
-  const post = await getNotice(Number((await params).id));
-  return { title: post ? `${post.title} | ${SITE.name}` : SITE.name };
+  const { id } = await params;
+  const post = await getNotice(Number(id));
+  if (!post) return { title: SITE.name };
+  const title = `${post.title} | ${SITE.name}`;
+  const description = `${SITE.name} 공지사항`;
+  return { title, description, ...shareMeta({ title, description, path: `/community/notice/${id}` }) };
 }
 
 /** 공지사항 상세 페이지. 없는 글은 Suspense 밖에서 notFound() 해 진짜 404 상태 코드를 돌려준다 */

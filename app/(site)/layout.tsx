@@ -7,26 +7,15 @@ import QuickMenu from "@/components/layout/QuickMenu";
 import Providers from "@/components/layout/Providers";
 import { PageTracker } from "@/components/blog/PageTracker";
 import { SITE } from "@/lib/site";
-import { VERIFICATION } from "@/lib/seo";
+import { VERIFICATION, SITE_URL, SHARE, shareMeta } from "@/lib/seo";
 import { fontVariables } from "@/lib/fonts";
 
-const DESCRIPTION = `${SITE.name} — 전주 시력교정·백내장·망막 전문 안과`;
-
-/** 공통 메타: 공유(OG)는 로고 이미지, 주소는 pureun-eye.vercel.app (도메인 확정 후 교체) */
+/** 공통 메타: 공유(OG)는 로고 이미지, 문구는 lib/seo.ts 의 SHARE. 주소는 NEXT_PUBLIC_SERVER_URL (도메인 확정 후 교체) */
 export const metadata: Metadata = {
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SERVER_URL || "https://pureun-eye.vercel.app"),
+  metadataBase: new URL(SITE_URL),
   title: SITE.name,
-  description: DESCRIPTION,
-  openGraph: {
-    type: "website",
-    locale: "ko_KR",
-    url: "/",
-    siteName: SITE.name,
-    title: SITE.name,
-    description: DESCRIPTION,
-    images: [{ url: "/og.png", width: 1200, height: 630, alt: `${SITE.name} 로고` }],
-  },
-  twitter: { card: "summary_large_image", title: SITE.name, description: DESCRIPTION, images: ["/og.png"] },
+  description: SHARE.description,
+  ...shareMeta({ title: SHARE.title, description: SHARE.description, path: "/" }),
   // 네이버·구글 소유확인 태그 (lib/seo.ts 에 값을 넣으면 나간다)
   verification:
     VERIFICATION.google || VERIFICATION.naver
