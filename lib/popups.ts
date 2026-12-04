@@ -23,7 +23,7 @@ export async function getPopups(): Promise<PopupItem[]> {
         { or: [{ endAt: { exists: false } }, { endAt: { greater_than_equal: now } }] },
       ],
     },
-    sort: "order",
+    sort: ["order", "id"], // 순서 번호가 같으면 먼저 만든 팝업이 앞
     limit: 10,
     depth: 1,
   });

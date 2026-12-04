@@ -25,7 +25,7 @@ export const Categories: CollectionConfig = {
       label: "메뉴 순서",
       type: "number",
       defaultValue: 0, // DB 기본값이라 그대로 둔다. 0 으로 저장하면 아래 hook 이 맨 뒤 번호로 바꾼다
-      admin: { description: "1부터 시작합니다. 숫자가 작을수록 메뉴 앞쪽에 나옵니다.\n0으로 두면 맨 뒤 번호가 자동으로 들어갑니다." },
+      admin: { description: "1부터 시작합니다. 숫자가 작을수록 메뉴 앞쪽에 나옵니다.\n번호가 같으면 먼저 만든 항목이 앞에 나옵니다.\n0으로 두면 맨 뒤 번호가 자동으로 들어갑니다." },
       hooks: { beforeValidate: [nextOrder("categories")] },
     },
   ],
@@ -33,12 +33,18 @@ export const Categories: CollectionConfig = {
     // 카테고리가 바뀌면 메뉴가 있는 모든 페이지를 다시 생성
     afterChange: [
       async ({ context }) => {
-        if (!context.disableRevalidate) await revalidate(["/blog"], true);
+        if (!context.disableRevalidate) {
+          await revalidate(["/blog"], true);
+          await revalidate(["/sitemap.xml", "/llms.txt"]); // 카테고리 주소·이름이 들어간다 (app 바로 아래라 블로그 갱신에 안 묶인다)
+        }
       },
     ],
     afterDelete: [
       async ({ context }) => {
-        if (!context.disableRevalidate) await revalidate(["/blog"], true);
+        if (!context.disableRevalidate) {
+          await revalidate(["/blog"], true);
+          await revalidate(["/sitemap.xml", "/llms.txt"]); // 카테고리 주소·이름이 들어간다 (app 바로 아래라 블로그 갱신에 안 묶인다)
+        }
       },
     ],
   },

@@ -55,7 +55,7 @@ export const Faqs: CollectionConfig = {
       label: "표시 순서",
       type: "number",
       defaultValue: 0, // 0 으로 저장하면 아래 hook 이 맨 뒤 번호로 바꾼다
-      admin: { position: "sidebar", description: "1부터 시작합니다. 숫자가 작을수록 앞에 나옵니다.\n0으로 두면 맨 뒤 번호가 자동으로 들어갑니다." },
+      admin: { position: "sidebar", description: "1부터 시작합니다. 숫자가 작을수록 앞에 나옵니다.\n번호가 같으면 먼저 만든 항목이 앞에 나옵니다.\n0으로 두면 맨 뒤 번호가 자동으로 들어갑니다." },
       hooks: { beforeValidate: [nextOrder("faqs")] },
     },
   ],

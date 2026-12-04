@@ -94,7 +94,7 @@ async function publishedWhere(): Promise<Where> {
 
 export const getCategories = cache(async (): Promise<Category[]> => {
   const payload = await getClient();
-  const { docs } = await payload.find({ collection: "categories", sort: "order", limit: 50, depth: 0 });
+  const { docs } = await payload.find({ collection: "categories", sort: ["order", "id"], limit: 50, depth: 0 }); // 순서 번호가 같으면 먼저 만든 것이 앞
   return docs.length ? docs.map(mapCategory) : fallbackCategories; // 시드 전에는 목 데이터
 });
 
@@ -104,7 +104,7 @@ export const getCategory = cache(async (slug: string): Promise<Category | undefi
 
 export const getDoctors = cache(async (): Promise<Doctor[]> => {
   const payload = await getClient();
-  const { docs } = await payload.find({ collection: "doctors", sort: "order", limit: 50, depth: 1 });
+  const { docs } = await payload.find({ collection: "doctors", sort: ["order", "id"], limit: 50, depth: 1 }); // 순서 번호가 같으면 먼저 만든 것이 앞
   return docs.map(mapDoctor);
 });
 
