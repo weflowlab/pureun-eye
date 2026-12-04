@@ -939,12 +939,13 @@ button {
     max-width: 100%;
     min-width: 0;
   }
+  /* 바깥 칸은 밀리지 않게 — Payload 기본은 이 칸도 옆으로 밀려서, 안쪽 탭 줄과 두 겹으로 밀리며 휴대폰에서 위아래·옆으로 제멋대로 움직였다 (2026-12-04) */
   .tabs-field__tabs-wrap {
     margin: 0 !important;
     padding: 0 !important;
     width: 100% !important;
     max-width: 100%;
-    border-bottom: 1px solid #e3e6ea;
+    overflow: hidden !important;
   }
   .tabs-field__tabs {
     padding: 0 !important;
@@ -952,8 +953,14 @@ button {
     width: 100% !important;
     max-width: 100%;
     gap: 4px;
-    /* 좁은 화면에서 탭이 카드 밖으로 넘치지 않게 — 탭 줄만 옆으로 민다 */
+    /* 좁은 화면에서 탭이 카드 밖으로 넘치지 않게 — 탭 줄만 옆으로 민다. 위아래로는 움직이지 않고, 끝에서 화면 전체가 같이 밀리지 않게 한다 */
     overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    touch-action: pan-x pan-y;
+    border-bottom: none !important;
+    /* 아래 구분선은 탭 줄 안쪽 그림자로 그린다 — 밑줄이 탭 줄 밖으로 1px 튀어나가면 그만큼 위아래로 밀렸다. 고른 탭의 밑줄은 이 선 위에 그려진다 */
+    box-shadow: inset 0 -1px 0 #e3e6ea;
     scrollbar-width: none;
     &::-webkit-scrollbar {
       display: none;
@@ -964,7 +971,8 @@ button {
     }
   }
   .tabs-field__tab-button {
-    margin: 0 0 -1px;
+    margin: 0;
+    flex-shrink: 0;
     padding: 11px 14px;
     border-bottom: 2px solid transparent;
     font-size: 0.97rem;
@@ -975,8 +983,11 @@ button {
     &::after {
       display: none;
     }
-    &:hover {
-      color: #111418;
+    /* 마우스가 있는 화면에서만 — 휴대폰은 누른 탭이 검게 남아 고른 탭처럼 보였다 */
+    @media (hover: hover) {
+      &:hover {
+        color: #111418;
+      }
     }
   }
   .tabs-field__tab-button--active {
