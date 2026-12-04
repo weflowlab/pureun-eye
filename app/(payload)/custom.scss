@@ -781,7 +781,11 @@ button {
 @media (max-width: 640px) {
   .dash-write { padding: 20px 16px; }
   .dash-write__actions { width: 100%; }
-  .dash-write__btn { flex: 1; padding: 0 12px; }
+  .dash-write__btn { flex: 1; padding: 0 12px; white-space: nowrap; }
+  /* 홈페이지 상자(버튼 5개) — 위 3개 · 아래 2개, 줄마다 같은 폭. 6칸 격자에서 위 3개는 2칸씩, 아래 2개는 3칸씩 */
+  .dash-write__actions--five { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); }
+  .dash-write__actions--five > :nth-child(-n + 3) { grid-column: span 2; }
+  .dash-write__actions--five > :nth-child(n + 4) { grid-column: span 3; }
   .dash-write__date { display: none; }
 }
 
@@ -1067,6 +1071,11 @@ button {
   flex: 0 1 auto;
   text-overflow: ellipsis;
 }
+/* 경로 사이 "/" — Payload 가 경로 글자 칸(span)마다 넘치는 부분을 잘라내서(overflow: hidden) 위로 살짝 튀어나온 "/" 윗부분이 잘려 보였다.
+   이름이 없는 칸(구분 "/")만 잘라내지 않는다. 글 제목(마지막 칸)은 말줄임 때문에 그대로 둔다 */
+.step-nav.app-header__step-nav > span:not([class]) {
+  overflow: visible;
+}
 
 /* 여러 개 넣는 칸의 이름(핵심 포인트 · 자주 묻는 질문 …) — Payload 는 제목처럼 크게 쓰는데, 다른 칸 이름과 같은 크기로 맞춘다.
    오른쪽 "모두 접기 · 모두 표시" 는 좁은 칸에서 두 줄로 꺾이지 않게 한다 */
@@ -1244,6 +1253,11 @@ button {
 /* 화면 위 오른쪽의 탭 줄(수정 · 수정 기록 …) — 탭이 "수정" 하나뿐이면 숨긴다.
    고를 다른 탭이 없는데 단추처럼 보여서 "왜 있는지" 헷갈린다. 탭이 둘 이상인 화면(글: 수정 · 수정 기록)에서는 그대로 보인다 */
 .doc-tabs__tabs:has(> :only-child) {
+  display: none;
+}
+/* 탭 줄 전체도 숨긴다 — 탭만 숨기면 탭 줄 끝의 흐림 효과(.doc-tabs::after, 높이 base×2)가 남아 제목 아래에 희미한 세로 줄과 빈 자리가 생겼다
+   (상담 문의 · 공지사항처럼 수정 기록이 없는 화면만 제목 아래가 넓어 보이던 원인, 2026-12-04) */
+.doc-tabs:has(.doc-tabs__tabs > :only-child) {
   display: none;
 }
 
@@ -1508,3 +1522,22 @@ button {
 
 /* 컬렉션 설명문(admin.description)의 줄바꿈(\n)을 그대로 표시 */
 .custom-view-description { white-space: pre-line; }
+
+/* 휴대폰 맨 위 경로 — 단계가 많으면 로고가 줄고 글 제목이 잘려서, 가운데 단계는 "…" 하나로 접는다 (2026-12-04)
+   예: 로고 / 공지사항 / 2026년 진료… → 로고 / … / 2026년 진료…  ("…" 를 누르면 그 목록으로 간다)
+   경로 짜임: 로고, "/", (단계, "/") × n, 마지막 단계 — 3번째(첫 단계)는 "…" 로 바꾸고, 그 뒤부터 마지막 "/"·마지막 단계 앞까지는 숨긴다 */
+@media (max-width: 768px) {
+  .step-nav.app-header__step-nav > .step-nav__home {
+    flex-shrink: 0;
+  }
+  .step-nav.app-header__step-nav > :nth-child(3):not(:last-child) {
+    font-size: 0;
+  }
+  .step-nav.app-header__step-nav > :nth-child(3):not(:last-child)::after {
+    content: "…";
+    font-size: 1rem;
+  }
+  .step-nav.app-header__step-nav > :nth-child(n + 4):not(:nth-last-child(-n + 2)) {
+    display: none;
+  }
+}

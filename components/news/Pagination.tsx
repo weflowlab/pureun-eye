@@ -1,5 +1,5 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import Link from "next/link";
+import PageLink from "./PageLink";
 import type { ReactNode } from "react";
 import styles from "./news.module.css";
 
@@ -10,7 +10,7 @@ type Props = {
   basePath: string;
 };
 
-/** 목록 페이지 이동 버튼 (이전/번호/다음) — page=n 링크 */
+/** 목록 페이지 이동 버튼 (이전/번호/다음) — page=n 링크. 누르면 목록 시작 부분까지 부드럽게 올라간다 (PageLink) */
 export default function Pagination({ current, total, basePath }: Props) {
   if (total <= 1) return null;
 
@@ -24,23 +24,23 @@ export default function Pagination({ current, total, basePath }: Props) {
         {label}
       </span>
     ) : (
-      <Link href={href(page)} className={styles.pageBtn} aria-label={aria}>
+      <PageLink href={href(page)} className={styles.pageBtn} aria-label={aria}>
         {label}
-      </Link>
+      </PageLink>
     );
 
   return (
     <nav className={styles.pagination} aria-label="페이지 이동">
       {navBtn(current - 1, <ChevronLeft size={20} strokeWidth={2} />, "이전 페이지", current === 1)}
       {pages.map((page) => (
-        <Link
+        <PageLink
           key={page}
           href={href(page)}
           className={`${styles.pageBtn} ${page === current ? styles.pageBtnActive : ""}`}
           aria-current={page === current ? "page" : undefined}
         >
           {page}
-        </Link>
+        </PageLink>
       ))}
       {navBtn(current + 1, <ChevronRight size={20} strokeWidth={2} />, "다음 페이지", current === total)}
     </nav>

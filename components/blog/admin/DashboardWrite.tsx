@@ -47,7 +47,7 @@ export async function DashboardWrite({ payload }: { payload?: Payload }) {
               )}
             </p>
           </div>
-          <div className="dash-write__actions">
+          <div className="dash-write__actions dash-write__actions--five">
             <Link href="/admin/collections/inquiries" className="dash-write__btn dash-write__btn--primary" prefetch={false}>
               상담 문의
             </Link>

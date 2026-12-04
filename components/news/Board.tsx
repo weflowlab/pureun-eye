@@ -4,6 +4,7 @@ import ContentBlock from "@/components/news/ContentBlock";
 import Loading from "@/components/common/Loading";
 import PostList from "@/components/news/PostList";
 import Pagination from "@/components/news/Pagination";
+import { BOARD_TOP_ID } from "@/components/news/PageLink";
 import styles from "@/components/news/news.module.css";
 import { playfairItalic } from "@/lib/fonts";
 import { NEWS_PAGE_SIZE, type NewsPost } from "@/lib/news";
@@ -61,7 +62,8 @@ async function BoardList({ heading, sub, basePath, posts, categories = [], searc
   return (
     <ContentBlock>
       {/* 제목 */}
-      <div className={`${styles.header} ${playfairItalic.variable}`} suppressHydrationWarning data-aos="fade-up">
+      {/* 페이지 번호를 누르면 여기(목록 시작 부분)까지 올라간다 (PageLink) */}
+      <div id={BOARD_TOP_ID} className={`${styles.header} ${playfairItalic.variable}`} suppressHydrationWarning data-aos="fade-up">
         <p className={styles.brand}>Pureun Eye Clinic</p>
         <h2 className={styles.title}>
           <strong>{heading.strong}</strong> {heading.rest}
