@@ -1,3 +1,6 @@
+// 공지사항 공용 타입·분류 + 처음 넣을 글(NOTICE_SEED).
+// 2026-12-04 부터 공지사항은 관리자 '홈페이지 → 공지사항'(collections/Notices.ts)에서 관리한다. 사이트는 lib/notices.ts 로 DB 에서 읽는다.
+// NOTICE_SEED 는 DB 로 옮길 때 한 번 넣는 처음 내용이다 (운영: migrations 의 공지사항 마이그레이션, 개발: /api/dev-seed?only=community).
 import { SITE } from "@/lib/site";
 
 /** 공지사항 분류 (목록 필터) */
@@ -13,17 +16,20 @@ export type NewsPost = {
   /** 목록 맨 위 고정 */
   pinned?: boolean;
   date: string;
-  views: number;
-  /** 대표 이미지 자리 라벨 (없으면 이미지 미노출) */
+  /** 조회수 (고객후기 샘플만. 공지사항은 표시하지 않는다) */
+  views?: number;
+  /** 대표 이미지 자리 라벨 (없으면 이미지 미노출) — 고객후기 샘플용 */
   thumbnail?: string;
+  /** 관리자에서 올린 대표 이미지 (공지사항) */
+  image?: { url: string; alt: string; width?: number; height?: number };
   /** 본문 문단 (빈 문자열은 빈 줄) */
   body: string[];
   /** 본문 하단 외부 링크 */
   link?: { label: string; href: string };
 };
 
-/** 샘플 게시글 — 최신순 정렬은 getNewsList에서 처리 */
-const POSTS: NewsPost[] = [
+/** 처음 넣을 공지사항 (DB 로 옮기기 전 사이트에 있던 글) */
+export const NOTICE_SEED: NewsPost[] = [
   {
     id: 101,
     title: `${SITE.name}에 오신 것을 환영합니다.`,
@@ -223,12 +229,3 @@ const POSTS: NewsPost[] = [
 /** 목록 한 페이지당 게시글 수 */
 export const NEWS_PAGE_SIZE = 10;
 
-/** 최신순(등록일 → id 역순) 게시글 목록 */
-export function getNewsList(): NewsPost[] {
-  return [...POSTS].sort((a, b) => b.date.localeCompare(a.date) || b.id - a.id);
-}
-
-/** id로 게시글 조회 */
-export function getNewsPost(id: number): NewsPost | undefined {
-  return POSTS.find((p) => p.id === id);
-}

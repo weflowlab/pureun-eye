@@ -14,13 +14,14 @@ export const HomePage: GlobalConfig = {
   slug: "home",
   label: "블로그 메인",
   access: { read: () => true },
-  admin: {
-    group: "블로그",
+  admin: { hideAPIURL: true, /* 개발자용 "API" 탭을 숨긴다 */
+    group: "웹블로그",
     livePreview: {
       url: () => `${process.env.NEXT_PUBLIC_SERVER_URL || ""}/next/preview?path=%2Fblog&previewSecret=${process.env.PREVIEW_SECRET}`,
     },
   },
-  versions: { drafts: { autosave: { interval: 500 } } },
+  // max: 남기는 수정 기록 개수 (기본은 제한이 없어 고칠 때마다 계속 쌓인다)
+  versions: { max: 10, drafts: { autosave: { interval: 500 } } },
   fields: [
     {
       type: "tabs",

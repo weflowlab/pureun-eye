@@ -68,6 +68,8 @@ export interface Config {
   blocks: {};
   collections: {
     inquiries: Inquiry;
+    notices: Notice;
+    faqs: Faq;
     popups: Popup;
     posts: Post;
     categories: Category;
@@ -83,6 +85,8 @@ export interface Config {
   collectionsJoins: {};
   collectionsSelect: {
     inquiries: InquiriesSelect<false> | InquiriesSelect<true>;
+    notices: NoticesSelect<false> | NoticesSelect<true>;
+    faqs: FaqsSelect<false> | FaqsSelect<true>;
     popups: PopupsSelect<false> | PopupsSelect<true>;
     posts: PostsSelect<false> | PostsSelect<true>;
     categories: CategoriesSelect<false> | CategoriesSelect<true>;
@@ -136,7 +140,8 @@ export interface UserAuthOperations {
   };
 }
 /**
- * 홈페이지 '상담 신청하기' 로 들어온 문의입니다. 연락 후 상태를 바꿔 두면 목록에서 구분됩니다.
+ * 홈페이지 '상담 신청하기' 로 들어온 문의입니다.
+ * 연락 후 상태를 바꿔 두면 목록에서 구분됩니다.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "inquiries".
@@ -163,26 +168,28 @@ export interface Inquiry {
   createdAt: string;
 }
 /**
- * 홈페이지 첫 화면에 뜨는 안내 팝업입니다. 여러 개를 켜 두면 팝업 아래 탭으로 넘겨 볼 수 있습니다.
+ * 홈페이지 커뮤니티 > 공지사항에 올라가는 글입니다.
+ * 가장 최근 글 3개는 메인 페이지 '새소식'에도 나옵니다.
  *
  * This interface was referenced by `Config`'s JSON-Schema
- * via the `definition` "popups".
+ * via the `definition` "notices".
  */
-export interface Popup {
+export interface Notice {
   id: number;
   title: string;
+  category: '진료 일정' | '진료 안내' | '병원 소식' | '건강 정보';
+  date: string;
+  pinned?: boolean | null;
   /**
-   * 가로 1100 × 세로 500 정도의 가로형 이미지. 모바일에서는 4:3 으로 잘려 보입니다.
+   * 글 위에 크게 보이고, 메인 '새소식' 카드 사진으로도 쓰입니다.
    */
-  image: number | Media;
+  image?: (number | null) | Media;
   /**
-   * 예: /community/notice 또는 https://… . 비우면 이미지만 보여 줍니다.
+   * 줄을 바꾸면 사이트에서도 그대로 줄이 바뀝니다. 빈 줄을 넣으면 문단 사이가 띄워집니다.
    */
-  link?: string | null;
-  active?: boolean | null;
-  startAt?: string | null;
-  endAt?: string | null;
-  order?: number | null;
+  body: string;
+  linkLabel?: string | null;
+  linkHref?: string | null;
   updatedAt: string;
   createdAt: string;
 }
@@ -241,6 +248,59 @@ export interface Media {
   };
 }
 /**
+ * 홈페이지 커뮤니티 > 자주묻는질문에 나오는 질문입니다.
+ * 분야별로 묶여 나오고, 같은 분야 안에서는 표시 순서대로 나옵니다.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs".
+ */
+export interface Faq {
+  id: number;
+  group: '진료 · 예약' | '시력교정' | '백내장' | '망막';
+  question: string;
+  /**
+   * 줄을 바꾸면 사이트에서도 그대로 줄이 바뀝니다.
+   */
+  answer: string;
+  /**
+   * 뒤에 '자세히 보기 →' 가 붙습니다.
+   */
+  linkLabel?: string | null;
+  linkHref?: string | null;
+  /**
+   * 1부터 시작합니다. 숫자가 작을수록 앞에 나옵니다.
+   * 0으로 두면 맨 뒤 번호가 자동으로 들어갑니다.
+   */
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
+ * 홈페이지 첫 화면에 뜨는 안내 팝업입니다.
+ * 여러 개를 켜 두면 팝업 아래 탭으로 넘겨 볼 수 있습니다.
+ *
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "popups".
+ */
+export interface Popup {
+  id: number;
+  title: string;
+  /**
+   * 가로 1100 × 세로 500 정도의 가로형 이미지. 모바일에서는 4:3 으로 잘려 보입니다.
+   */
+  image: number | Media;
+  /**
+   * 예: /community/notice 또는 https://… . 비우면 이미지만 보여 줍니다.
+   */
+  link?: string | null;
+  active?: boolean | null;
+  startAt?: string | null;
+  endAt?: string | null;
+  order?: number | null;
+  updatedAt: string;
+  createdAt: string;
+}
+/**
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "posts".
  */
@@ -250,12 +310,10 @@ export interface Post {
   category: number | Category;
   author: number | Doctor;
   thumbnail?: (number | null) | Media;
-  /**
-   * 비우면 게시하는 순간으로 찍힙니다. 미래 시각으로 두면 그 시각까지 사이트에 보이지 않다가 자동으로 공개되고, 지난 시각으로 두면 그 날짜로 바로 발행됩니다(예전 글 옮겨 올 때).
-   */
   publishedAt?: string | null;
   /**
-   * 비워두면 제목으로 자동 생성 (한글 가능). 발행 뒤에 바꾸면 기존 주소가 끊기니 주의.
+   * 비워 두면 제목으로 자동 생성됩니다 (한글 가능).
+   * 발행 뒤에 바꾸면 기존 주소가 끊기니 주의해 주세요.
    */
   slug?: string | null;
   views?: number | null;
@@ -267,7 +325,10 @@ export interface Post {
       }[]
     | null;
   /**
-   * 새 글에는 뼈대가 미리 들어 있습니다. 괄호 안 안내문을 실제 내용으로 바꾸고, 필요 없는 섹션이나 상자는 지우세요. 섹션 제목(H2)은 자동으로 01, 02 번호가 붙고, "DEFINITION | 제목" 처럼 쓰면 세로줄 앞은 영문 라벨이 됩니다. 강조 박스·단계별 안내·체크리스트·흐름도는 "+" 버튼으로 추가합니다.
+   * 새 글에는 예시 틀이 들어 있습니다.
+   * 괄호 안의 글을 지우고 내용을 쓰세요.
+   * 필요 없는 부분은 지워도 됩니다.
+   * 강조 박스·단계별 안내 같은 상자는 위의 '서식 넣기' 버튼으로 넣습니다.
    */
   content: {
     root: {
@@ -324,16 +385,21 @@ export interface Category {
   id: number;
   name: string;
   /**
-   * 예: retina → /blog/retina
+   * 예: retina 라고 쓰면 이 카테고리의 주소가 /blog/retina 가 됩니다.
    */
   slug: string;
   description?: string | null;
+  /**
+   * 1부터 시작합니다. 숫자가 작을수록 메뉴 앞쪽에 나옵니다.
+   * 0으로 두면 맨 뒤 번호가 자동으로 들어갑니다.
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
 }
 /**
- * 블로그 글 하단 '이 글을 쓴 의료진' 카드와 블로그 메인 의료진 소개에 표시됩니다. 홈페이지 의료진소개 페이지와는 별개입니다.
+ * 블로그 글 하단 '이 글을 쓴 의료진' 카드와 블로그 메인 의료진 소개에 표시됩니다.
+ * 홈페이지 의료진소개 페이지와는 별개입니다.
  *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "doctors".
@@ -341,9 +407,6 @@ export interface Category {
 export interface Doctor {
   id: number;
   name: string;
-  /**
-   * 비워두면 이름으로 자동 생성
-   */
   slug?: string | null;
   title: string;
   photo?: (number | null) | Media;
@@ -360,6 +423,10 @@ export interface Doctor {
         id?: string | null;
       }[]
     | null;
+  /**
+   * 1부터 시작합니다. 숫자가 작을수록 앞에 나옵니다.
+   * 0으로 두면 맨 뒤 번호가 자동으로 들어갑니다.
+   */
   order?: number | null;
   updatedAt: string;
   createdAt: string;
@@ -439,6 +506,14 @@ export interface PayloadLockedDocument {
     | ({
         relationTo: 'inquiries';
         value: number | Inquiry;
+      } | null)
+    | ({
+        relationTo: 'notices';
+        value: number | Notice;
+      } | null)
+    | ({
+        relationTo: 'faqs';
+        value: number | Faq;
       } | null)
     | ({
         relationTo: 'popups';
@@ -528,6 +603,36 @@ export interface InquiriesSelect<T extends boolean = true> {
   memo?: T;
   agreedAt?: T;
   page?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "notices_select".
+ */
+export interface NoticesSelect<T extends boolean = true> {
+  title?: T;
+  category?: T;
+  date?: T;
+  pinned?: T;
+  image?: T;
+  body?: T;
+  linkLabel?: T;
+  linkHref?: T;
+  updatedAt?: T;
+  createdAt?: T;
+}
+/**
+ * This interface was referenced by `Config`'s JSON-Schema
+ * via the `definition` "faqs_select".
+ */
+export interface FaqsSelect<T extends boolean = true> {
+  group?: T;
+  question?: T;
+  answer?: T;
+  linkLabel?: T;
+  linkHref?: T;
+  order?: T;
   updatedAt?: T;
   createdAt?: T;
 }
@@ -857,6 +962,8 @@ export interface Home {
   createdAt?: string | null;
 }
 /**
+ * 블로그 화면(맨 아래 병원 정보, 상담 버튼, 글 하단 문구)에 쓰입니다.
+ *
  * This interface was referenced by `Config`'s JSON-Schema
  * via the `definition` "clinic".
  */
@@ -915,6 +1022,9 @@ export interface Clinic {
   ctaText?: string | null;
   consultUrl: string;
   kakaoChannelUrl?: string | null;
+  /**
+   * 블로그 맨 아래에 표시됩니다.
+   */
   sns?:
     | {
         label: string;
@@ -922,6 +1032,9 @@ export interface Clinic {
         id?: string | null;
       }[]
     | null;
+  /**
+   * 개인정보처리방침 등
+   */
   legalLinks?:
     | {
         label: string;
@@ -929,6 +1042,9 @@ export interface Clinic {
         id?: string | null;
       }[]
     | null;
+  /**
+   * 블로그 전체 메뉴 화면에 표시됩니다.
+   */
   homepageMenu?:
     | {
         label: string;

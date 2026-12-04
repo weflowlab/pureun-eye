@@ -14,9 +14,9 @@ export function HashTags({ tags, className = "" }: Props) {
         관련 검색어
       </h2>
       <div className="mt-4 flex flex-wrap gap-2">
-        {tags.map((tag) => (
+        {tags.map((tag, i) => (
           <Link
-            key={tag}
+            key={`${i}-${tag}`}
             href={`/blog/search?q=${encodeURIComponent(tag)}`}
             className="rounded-full border border-[var(--brand-primary-20)] bg-white px-3.5 py-1.5 text-sm font-medium text-primary no-underline! transition-colors hover:border-primary hover:bg-primary hover:text-white"
           >

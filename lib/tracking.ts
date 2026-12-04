@@ -80,5 +80,5 @@ export const CLICK_LABEL: Record<string, string> = {
   tel: "전화 걸기",
   "naver-talk": "네이버 톡톡",
   kakao: "카카오채널",
-  consult: "상담 신청 페이지",
+  consult: "상담 신청",
 };

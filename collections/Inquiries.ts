@@ -12,6 +12,7 @@ export const Inquiries: CollectionConfig = {
     delete: ({ req }) => !!req.user,
   },
   admin: {
+    hideAPIURL: true, // 개발자용 "API" 탭을 숨긴다
     useAsTitle: "name",
     defaultColumns: ["name", "phone", "subjects", "status", "createdAt"],
     group: "홈페이지",
@@ -33,6 +34,8 @@ export const Inquiries: CollectionConfig = {
       label: "진료 분야",
       type: "array",
       labels: { singular: "분야", plural: "분야" },
+      // 목록에서는 "1 분야" 같은 개수 대신 고른 분야 이름을 보여 준다
+      admin: { components: { Cell: "@/components/blog/admin/SubjectsCell#SubjectsCell" } },
       fields: [{ name: "value", label: "분야", type: "text", required: true }],
     },
     { name: "message", label: "문의 내용", type: "textarea" },

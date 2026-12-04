@@ -13,7 +13,7 @@ export const Icon = () => {
       alt="푸른안과 관리자 홈"
       width={150}
       height={46}
-      className="pureun-logo pureun-logo--nav"
+      className="admin-logo admin-logo--nav"
       style={{ cursor: "pointer" }}
       onClick={(e) => {
         if (!e.currentTarget.closest("a")) router.push("/admin");

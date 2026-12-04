@@ -112,4 +112,9 @@ export const FlowBlock: Block = {
   ],
 };
 
-export const postBlocks: Block[] = [CalloutBlock, StepsBlock, ChecklistBlock, FlowBlock];
+// 블록 머리줄의 이름 칸("제목 없음")은 끈다 — 관리자 화면에서 블록을 구분하려고 붙이는 메모일 뿐 사이트에는 나오지 않아서,
+// 글에 보이는 제목으로 착각하기 쉽다. 글에 보이는 제목은 각 블록 안의 "제목" 칸에 쓴다
+export const postBlocks: Block[] = [CalloutBlock, StepsBlock, ChecklistBlock, FlowBlock].map((b) => ({
+  ...b,
+  admin: { ...b.admin, disableBlockName: true },
+}));

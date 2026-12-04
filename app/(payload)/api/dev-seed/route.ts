@@ -10,6 +10,7 @@ import * as homeDefaults from "@/lib/homeDefaults";
 import * as clinicDefaults from "@/lib/clinicDefaults";
 import { samplePost } from "@/lib/samplePost";
 import { articles, type Article } from "@/lib/articles";
+import { seedCommunity } from "@/lib/communitySeed";
 import path from "path";
 import fs from "fs/promises";
 
@@ -111,7 +112,17 @@ export async function GET(req: Request): Promise<Response> {
     return new Response(`의료진 프로필 사진 새로 연결 ${linked}명`);
   }
 
+  // GET /api/dev-seed?only=community → 공지사항 · 자주묻는질문 처음 내용만 넣고 끝 (이미 글이 있는 쪽은 건너뜀)
+  if (new URL(req.url).searchParams.get("only") === "community") {
+    const r = await seedCommunity(payload);
+    return new Response(`공지사항 ${r.notices}개, 자주묻는질문 ${r.faqs}개 넣음`);
+  }
+
   // 1) 첫 관리자 계정
+  // 0) 공지사항 · 자주묻는질문 (비어 있을 때만)
+  const community = await seedCommunity(payload);
+  if (community.notices || community.faqs) log.push(`공지사항 ${community.notices}개, 자주묻는질문 ${community.faqs}개`);
+
   const users = await payload.find({ collection: "users", limit: 1 });
   if (users.totalDocs === 0) {
     await payload.create({ collection: "users", data: { email: ADMIN_EMAIL, password: ADMIN_PASSWORD, name: "관리자" } });

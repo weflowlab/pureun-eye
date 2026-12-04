@@ -10,6 +10,8 @@
 
 /* 대표 이미지 */
 .thumbnail { max-width: 800px; margin: 44px auto 0; overflow: hidden; border-radius: 20px; }
+/* 관리자에서 올린 대표 이미지 — 원래 비율 그대로 */
+.image { display: block; width: 100%; height: auto; }
 
 /* 본문 */
 .body { padding: 48px 0 60px; color: #333; font-size: 17px; line-height: 1.9; word-break: keep-all; }

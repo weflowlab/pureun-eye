@@ -24,9 +24,10 @@ export function SourceLinks({ sources, className = "" }: Props) {
         참고한 공신력 있는 자료
       </h3>
       <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2">
-        {sources.map((s) => (
+        {sources.map((s, i) => (
           <a
-            key={s.label + s.href}
+            // 같은 자료를 두 번 넣는 일이 있어 순번까지 붙인다 (이름 + 주소만으로는 겹친다)
+            key={`${i}-${s.label}-${s.href}`}
             href={s.href}
             target="_blank"
             rel="noopener noreferrer"

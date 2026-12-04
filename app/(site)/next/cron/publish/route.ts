@@ -5,6 +5,7 @@
 // Vercel 이 환경변수 CRON_SECRET 을 "Authorization: Bearer …" 로 붙여 부른다 — 그 값이 없거나 다르면 거절한다.
 import { revalidatePath, revalidateTag } from "next/cache";
 import { getScheduledPosts, SCHEDULE_TAG } from "@/lib/schedule";
+import { pingIndexNow } from "@/lib/indexnow";
 
 export const dynamic = "force-dynamic";
 // 멈춰도 60초에서 끊는다 — 2026-12-03 첫 실행이 서버 기동 때의 DB 잠금 대기로 300초를 다 쓰고 시간 초과된 일이 있었다
@@ -20,7 +21,7 @@ export async function GET(request: Request) {
   const due = (await getScheduledPosts()).filter((p) => Date.parse(p.at) <= now);
   if (!due.length) return Response.json({ due: 0 });
 
-  const paths = new Set(["/", "/blog/posts", "/blog/rss.xml", "/sitemap.xml", "/blog"]);
+  const paths = new Set(["/", "/blog/posts", "/blog/rss.xml", "/sitemap.xml", "/llms.txt", "/blog"]);
   for (const p of due) {
     if (!p.category) continue;
     paths.add(`/blog/${p.category}`);
@@ -29,6 +30,8 @@ export async function GET(request: Request) {
   for (const p of paths) revalidatePath(p);
   // 방금 발행된 글을 예약 목록에서 빼도록, 다음 실행 때 DB 에서 목록을 새로 읽게 한다
   revalidateTag(SCHEDULE_TAG, { expire: 0 });
+  // 방금 공개된 글 주소를 검색엔진에 알린다 (정식 도메인 연결 뒤 운영에서만)
+  await pingIndexNow([...paths]);
 
   return Response.json({ due: due.length, paths: [...paths] });
 }

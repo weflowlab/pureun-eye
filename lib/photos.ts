@@ -205,7 +205,7 @@ const RULES: [RegExp, PhotoKey][] = [
   [/^수정체 제거와 렌즈 삽입$/, "doctor-kang-haeng-ku-surgery"],
   [/^인공수정체 공막 고정술$/, "doctor-kim-han-gyu-surgery"],
   [/^인공수정체 교체술$/, "doctor-yoon-sang-won-surgery"],
-  // 메인 소식 카드 (lib/news 의 본보기 글 제목)
+  // 메인 소식 카드 — 지금은 쓰지 않는다 (2026-12-04 부터 대표 이미지를 안 올린 공지는 글자만 있는 카드). 규칙은 남겨 둔다
   [/^2026년 진료 시간 변경 안내$/, "exterior-sign"],
   [/^비급여 진료비용 안내입니다\.$/, "doctor-park-young-myoung-consult"],
   [/^온라인 진료 예약 서비스 오픈$/, "consult-02"],

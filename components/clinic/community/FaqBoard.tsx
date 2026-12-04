@@ -66,7 +66,8 @@ export default function FaqBoard({ groups }: { groups: Group[] }) {
                     A
                   </span>
                   <div>
-                    <p>{f.a}</p>
+                    {/* 관리자에서 줄을 바꾼 자리는 그대로 줄바꿈 */}
+                    <p style={{ whiteSpace: "pre-line" }}>{f.a}</p>
                     {f.link && (
                       <Link href={f.link.href} className={styles.link}>
                         {f.link.label} 자세히 보기 →

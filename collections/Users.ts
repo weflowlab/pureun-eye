@@ -5,7 +5,7 @@ export const Users: CollectionConfig = {
   slug: "users",
   labels: { singular: "관리자", plural: "관리자" },
   auth: true,
-  admin: { useAsTitle: "email", group: "설정" },
+  admin: { hideAPIURL: true, /* 개발자용 "API" 탭을 숨긴다 */ useAsTitle: "email", group: "설정" },
   fields: [
     { name: "name", label: "이름", type: "text" },
     // email / password 는 auth: true 가 자동 추가

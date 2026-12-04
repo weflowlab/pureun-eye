@@ -8,6 +8,7 @@ export const Popups: CollectionConfig = {
   labels: { singular: "팝업", plural: "팝업" },
   access: { read: () => true },
   admin: {
+    hideAPIURL: true, // 개발자용 "API" 탭을 숨긴다
     useAsTitle: "title",
     defaultColumns: ["title", "active", "startAt", "endAt", "order"],
     group: "홈페이지",

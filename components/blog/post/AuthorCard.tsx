@@ -33,8 +33,8 @@ export function AuthorCard({ doctor, className = "" }: Props) {
         {/* 전문 분야 배지 */}
         {doctor.specialties.length > 0 && (
           <div className="mt-3 flex flex-wrap gap-1.5">
-            {doctor.specialties.map((s) => (
-              <Badge key={s}>{s}</Badge>
+            {doctor.specialties.map((s, i) => (
+              <Badge key={`${i}-${s}`}>{s}</Badge>
             ))}
           </div>
         )}
@@ -42,8 +42,8 @@ export function AuthorCard({ doctor, className = "" }: Props) {
         {/* 약력: 관리자 '의료진 → 약력' 목록. 비어 있으면 표시하지 않는다 */}
         {doctor.career.length > 0 && (
           <ul className="mt-4 space-y-1 border-t border-neutral-200 pt-4 text-sm leading-relaxed text-neutral-600">
-            {doctor.career.map((c) => (
-              <li key={c}>{c}</li>
+            {doctor.career.map((c, i) => (
+              <li key={`${i}-${c}`}>{c}</li>
             ))}
           </ul>
         )}

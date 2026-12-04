@@ -6,7 +6,7 @@ import { DefaultTemplate } from "@payloadcms/next/templates";
 import { Gutter } from "@payloadcms/ui";
 import { redirect } from "next/navigation";
 import { computeTrafficStats, PERIODS, type PageViewRow, type PeriodKey } from "@/lib/trafficStats";
-import { DEVICE_LABEL, SOURCE_LABEL } from "@/lib/tracking";
+import { CLICK_LABEL, DEVICE_LABEL, SOURCE_LABEL } from "@/lib/tracking";
 import { MENU, pageHref } from "@/lib/site";
 import { TrafficStepNav } from "./TrafficStepNav";
 import {
@@ -22,6 +22,7 @@ import {
   IconLogout,
   IconFileSearch,
   IconTrendingUp,
+  IconPhoneCall,
   type Icon as TablerIcon,
 } from "@tabler/icons-react";
 
@@ -369,6 +370,10 @@ export async function TrafficView({ initPageResult, params, searchParams }: Admi
               <Bars rows={stats.queries} limit={10} />
             </Card>
           )}
+          {/* 웹블로그 기본형(webblog-base)의 카드. 클릭 기록은 전부터 쌓이고 있었는데(components/blog/PageTracker.tsx) 화면에 없었다 (2026-12-04) */}
+          <Card icon={IconPhoneCall} title="상담으로 이어졌나요?" desc="전화 걸기·상담 신청·네이버 톡톡·카카오채널 버튼을 누른 횟수">
+            <Bars rows={stats.clicks} labelOf={(k) => CLICK_LABEL[k] ?? k} />
+          </Card>
           <Card icon={IconLogout} title="어느 페이지에서 나갔나요?" desc="고객이 마지막으로 보고 떠난 페이지">
             <Bars rows={stats.exitPages} labelOf={nameOf} unit="명" limit={10} />
           </Card>

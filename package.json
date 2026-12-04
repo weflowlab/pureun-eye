@@ -12,6 +12,7 @@
     "payload:migrate-create": "curl -s \"http://localhost:3001/api/dev-migrate-create?name=${npm_config_name:-migration}\""
   },
   "dependencies": {
+    "@lexical/table": "0.50.0",
     "@payloadcms/db-postgres": "^3.91.0",
     "@payloadcms/db-sqlite": "^3.91.0",
     "@payloadcms/live-preview-react": "^3.91.0",

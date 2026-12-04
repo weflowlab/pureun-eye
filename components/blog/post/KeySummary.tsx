@@ -16,8 +16,8 @@ export function KeySummary({ summary, points = [], className = "" }: Props) {
         <>
           <p className="mt-5 text-[13px] font-bold tracking-[0.12em] text-primary">핵심 포인트</p>
           <ul className="mt-2 space-y-1.5">
-            {points.map((p) => (
-              <li key={p} className="flex items-start gap-1.5 text-[15.5px] leading-[1.7] text-neutral-700">
+            {points.map((p, i) => (
+              <li key={`${i}-${p}`} className="flex items-start gap-1.5 text-[15.5px] leading-[1.7] text-neutral-700">
                 <IconPointFilled className="mt-[5px] size-4 shrink-0 text-primary" />
                 <span>{p}</span>
               </li>

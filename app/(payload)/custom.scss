@@ -1,29 +1,34 @@
-/* Payload 관리자 UI 브랜드 스타일. 글꼴, 강조색(남색), 버튼, 로고 영역만 손대고 골격은 유지한다. */
+/* Payload 관리자 UI 브랜드 스타일. 글꼴, 강조색(남색), 버튼, 로고 영역만 손대고 골격은 유지한다.
+   웹블로그 기본형(webblog-base)의 관리자 스타일을 가져와 푸른안과 값(남색·시스템 글꼴·유입 관리 탭)을 얹었다 (2026-12-04) */
 
 :root {
   /* 글꼴: 기기 시스템 글꼴 (Mac Apple SD Gothic Neo, Windows 맑은 고딕). 관리자 화면은 한글 라벨이 많아 웹폰트를 쓰면 조각 97개·1.6MB 를 받게 되어 뺐다 */
   --font-body: system-ui, -apple-system, "Apple SD Gothic Neo", "Segoe UI", "Malgun Gothic", Roboto, sans-serif;
 
-  /* 강조색(선택·활성·링크·포커스)을 Payload 기본 하늘색에서 푸른안과 남색 계열로 교체 */
-  --color-success-50: #eef3fa;
-  --color-success-100: #dde7f5;
-  --color-success-150: #c6d7ee;
-  --color-success-200: #a9c3e4;
-  --color-success-250: #8aaedb;
-  --color-success-300: #6b98d0;
-  --color-success-350: #4f84c6;
-  --color-success-400: #3471ba;
-  --color-success-450: #1f5fab;
-  --color-success-500: #152c6b;
-  --color-success-550: #00418a;
-  --color-success-600: #003a7c;
-  --color-success-650: #00336d;
-  --color-success-700: #002c5e;
-  --color-success-750: #00254f;
-  --color-success-800: #001e40;
-  --color-success-850: #001732;
-  --color-success-900: #001124;
-  --color-success-950: #000b17;
+  /* 강조색(선택·활성·링크·포커스). Payload 기본 하늘색을 고객 브랜드 색 계열로 바꾼다.
+     푸른안과 남색. 밝은 단계·어두운 단계는 강조색에 흰색·검정을 섞어 자동으로 만든다. */
+  --admin-accent: #152c6b;
+  --admin-accent-hover: #2b4a9c;
+  --admin-accent-tint: color-mix(in srgb, var(--admin-accent) 10%, #fff); /* 연한 배경 */
+  --color-success-50: color-mix(in srgb, var(--admin-accent) 6%, #fff);
+  --color-success-100: color-mix(in srgb, var(--admin-accent) 12%, #fff);
+  --color-success-150: color-mix(in srgb, var(--admin-accent) 20%, #fff);
+  --color-success-200: color-mix(in srgb, var(--admin-accent) 30%, #fff);
+  --color-success-250: color-mix(in srgb, var(--admin-accent) 42%, #fff);
+  --color-success-300: color-mix(in srgb, var(--admin-accent) 54%, #fff);
+  --color-success-350: color-mix(in srgb, var(--admin-accent) 66%, #fff);
+  --color-success-400: color-mix(in srgb, var(--admin-accent) 78%, #fff);
+  --color-success-450: color-mix(in srgb, var(--admin-accent) 90%, #fff);
+  --color-success-500: var(--admin-accent);
+  --color-success-550: color-mix(in srgb, var(--admin-accent), #000 8%);
+  --color-success-600: color-mix(in srgb, var(--admin-accent), #000 16%);
+  --color-success-650: color-mix(in srgb, var(--admin-accent), #000 26%);
+  --color-success-700: color-mix(in srgb, var(--admin-accent), #000 36%);
+  --color-success-750: color-mix(in srgb, var(--admin-accent), #000 46%);
+  --color-success-800: color-mix(in srgb, var(--admin-accent), #000 56%);
+  --color-success-850: color-mix(in srgb, var(--admin-accent), #000 66%);
+  --color-success-900: color-mix(in srgb, var(--admin-accent), #000 76%);
+  --color-success-950: color-mix(in srgb, var(--admin-accent), #000 86%);
 
   /* 모서리를 조금 더 둥글게 */
   --style-radius-s: 6px;
@@ -107,14 +112,14 @@ button {
   margin: 0 0 16px; /* 위(요약 칸)·아래(카드) 간격을 카드 사이 간격 16px 과 같게 */
   padding: 20px 22px;
   border-radius: 14px;
-  background: #e6edf7;
+  background: var(--admin-accent-tint);
   color: var(--theme-text);
   font-size: 17px;
   line-height: 1.5;
 }
 .traffic__lead strong {
   font-weight: 800;
-  color: #152c6b;
+  color: var(--admin-accent);
 }
 /* 문장 앞 아이콘: 요약 칸과 같은 둥근 사각형 배지 (반투명 흰 배경) */
 .traffic__lead-icon {
@@ -125,7 +130,7 @@ button {
   width: 44px;
   height: 44px;
   border-radius: 12px;
-  background: #152c6b;
+  background: var(--admin-accent);
   color: #fff;
   font-style: normal;
 }
@@ -182,17 +187,6 @@ button {
   font-size: 24px;
   line-height: 1.2;
 }
-.traffic__tabs {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 18px;
-}
-/* 구분 칩(전체·홈페이지·웹블로그)은 기간 칩과 세로줄로 나눈다 */
-.traffic__scopes {
-  padding-right: 18px;
-  border-right: 1px solid var(--theme-elevation-200);
-}
 .traffic__periods {
   display: flex;
   flex-wrap: wrap;
@@ -208,8 +202,8 @@ button {
   text-decoration: none;
 }
 .traffic__periods a.is-on {
-  background: #152c6b;
-  border-color: #152c6b;
+  background: var(--admin-accent);
+  border-color: var(--admin-accent);
   color: #fff;
 }
 .traffic__note,
@@ -233,7 +227,7 @@ button {
 .traffic__stat {
   padding: 18px 22px;
   border: 1px solid var(--theme-elevation-150);
-  border-top: 4px solid #152c6b; /* 색은 인라인(borderTopColor) */
+  border-top: 4px solid var(--admin-accent); /* 색은 인라인(borderTopColor) */
   border-radius: 12px;
   background: var(--theme-elevation-0);
 }
@@ -263,8 +257,8 @@ button {
   width: 40px;
   height: 40px;
   border-radius: 12px;
-  background: #e6edf7;
-  color: #152c6b;
+  background: var(--admin-accent-tint);
+  color: var(--admin-accent);
   font-style: normal;
 }
 .traffic__stat strong {
@@ -273,7 +267,7 @@ button {
   font-size: 28px;
   line-height: 1.1;
   font-weight: 800;
-  color: #152c6b;
+  color: var(--admin-accent);
   letter-spacing: -0.02em;
 }
 .traffic__card {
@@ -364,7 +358,7 @@ button {
   display: block;
   height: 100%;
   border-radius: 5px;
-  background: #152c6b;
+  background: var(--admin-accent);
 }
 .traffic__bar-value {
   flex: 0 1 92px;
@@ -390,7 +384,7 @@ button {
   cursor: pointer;
   font-size: 14px;
   font-weight: 700;
-  color: #152c6b;
+  color: var(--admin-accent);
 }
 .traffic__all ol {
   margin: 10px 0 0;
@@ -441,7 +435,7 @@ button {
   width: 100%;
   max-width: 28px;
   border-radius: 6px 6px 2px 2px;
-  background: #152c6b;
+  background: var(--admin-accent);
   opacity: 0.85;
 }
 .traffic__day-value {
@@ -454,38 +448,6 @@ button {
   font-size: 11px;
   color: var(--theme-elevation-500);
 }
-/* 시간대별 차트: 24칸 막대, 6시간마다 라벨 */
-.traffic__hourly {
-  display: grid;
-  grid-template-columns: repeat(24, 1fr);
-  gap: 3px;
-  height: 120px;
-  align-items: end;
-}
-.traffic__hour {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-end;
-  height: 100%;
-}
-.traffic__hour-bar {
-  width: 100%;
-  border-radius: 3px 3px 1px 1px;
-  background: #152c6b;
-  opacity: 0.85;
-}
-.traffic__hour-label {
-  position: absolute;
-  top: 100%;
-  left: 0;
-  margin-top: 4px;
-  font-size: 11px;
-  color: var(--theme-elevation-500);
-  white-space: nowrap;
-}
-.traffic__hourly { margin-bottom: 20px; }
-
 /* 날짜별 차트 가로 스크롤 래퍼. direction: rtl 로 처음부터 오른쪽(최근) 끝이 보이게 하고, 안쪽은 다시 ltr */
 .traffic__daily-scroll {
   max-width: 100%;
@@ -685,9 +647,9 @@ button {
     justify-content: center;
     gap: 8px;
     height: 48px;
-    border: 1.5px solid #152c6b;
+    border: 1.5px solid var(--admin-accent);
     border-radius: 11px;
-    color: #152c6b;
+    color: var(--admin-accent);
     font-size: 16px;
     font-weight: 600;
     text-decoration: none;
@@ -697,17 +659,17 @@ button {
   }
 }
 
-/* 기본(검정) 버튼을 남색 버튼으로 */
+/* 기본(검정) 버튼을 강조색 버튼으로 */
 .btn--style-primary {
-  --bg-color: #152c6b;
-  --hover-bg: #2b4a9c;
+  --bg-color: var(--admin-accent);
+  --hover-bg: var(--admin-accent-hover);
   --color: #fff;
 }
 
 /* 왼쪽 메뉴 활성 항목 */
 .nav__link--active,
 .nav__link:hover {
-  color: #152c6b;
+  color: var(--admin-accent);
 }
 
 /* 로그인 화면: 로고 아래 여백, 폼 폭 */
@@ -716,13 +678,28 @@ button {
 }
 
 /* 로고 공통 (login / nav) */
-.pureun-logo {
+.admin-logo {
   display: block;
   height: auto;
 }
-.pureun-logo--login {
+.admin-logo--login {
   width: 220px;
   margin: 0 auto;
+}
+/* 로고 이미지가 없을 때(site.config.ts assets.logo 가 빈 값) 회사 이름을 글자로 보여 준다 */
+.admin-logo--text {
+  display: flex;
+  align-items: center;
+  width: auto;
+  color: var(--admin-accent);
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.admin-logo--login.admin-logo--text {
+  justify-content: center;
+  font-size: 26px;
 }
 
 /* 햄버거(메뉴 열고 닫기) 버튼을 상단 바 높이 기준 세로 중앙에 */
@@ -754,16 +731,780 @@ button {
   display: flex;
   align-items: center;
 }
-.pureun-logo--nav {
+.admin-logo--nav {
   width: auto;
   height: 40px;
 }
 @media (max-width: 1024px) {
   .step-nav__home,
-  .pureun-logo--nav {
+  .admin-logo--nav {
     height: 32px;
   }
 }
+
+/* ── 처음 화면 맨 위 홈페이지 / 웹블로그 두 상자 (components/blog/admin/DashboardWrite.tsx) ── */
+.dash-start { display: grid; gap: 16px; margin: 0 0 28px; }
+.dash-write__count { color: var(--admin-accent); font-weight: 800; }
+.dash-write {
+  margin: 0;
+  padding: 26px 28px;
+  border-radius: 16px;
+  background: var(--admin-accent-tint);
+  border: 1px solid color-mix(in srgb, var(--admin-accent) 18%, #fff);
+}
+.dash-write__head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px; }
+.dash-write__title { margin: 0; font-size: 1.35rem; font-weight: 800; letter-spacing: -0.02em; color: #111418; }
+.dash-write__desc { margin: 6px 0 0; color: #4b5360; font-size: 0.95rem; }
+.dash-write__actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.dash-write__btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 46px; padding: 0 20px; border-radius: 999px;
+  border: 1.5px solid color-mix(in srgb, var(--admin-accent) 28%, #fff);
+  background: #fff; color: #111418; font-weight: 700; font-size: 0.95rem; text-decoration: none;
+  transition: border-color 0.15s, background 0.15s, color 0.15s;
+}
+.dash-write__btn:hover { border-color: var(--admin-accent); color: var(--admin-accent); }
+.dash-write__btn--primary { background: var(--admin-accent); border-color: var(--admin-accent); color: #fff; padding: 0 26px; }
+.dash-write__btn--primary:hover { background: var(--admin-accent-hover); border-color: var(--admin-accent-hover); color: #fff; }
+.dash-write__recent { margin-top: 22px; padding-top: 18px; border-top: 1px solid color-mix(in srgb, var(--admin-accent) 14%, #fff); }
+.dash-write__label { margin: 0 0 8px; font-size: 0.82rem; font-weight: 700; color: #6b7380; }
+.dash-write__recent ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.dash-write__recent a {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px;
+  padding: 9px 12px; border-radius: 10px; color: #111418; text-decoration: none;
+}
+.dash-write__recent a:hover { background: #fff; }
+.dash-write__status { padding: 2px 9px; border-radius: 999px; background: #eceef1; color: #4b5360; font-size: 0.75rem; font-weight: 700; white-space: nowrap; }
+.dash-write__status.is-published { background: var(--admin-accent); color: #fff; }
+.dash-write__post { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; }
+.dash-write__date { color: #8a919c; font-size: 0.82rem; white-space: nowrap; }
+@media (max-width: 640px) {
+  .dash-write { padding: 20px 16px; }
+  .dash-write__actions { width: 100%; }
+  .dash-write__btn { flex: 1; padding: 0 12px; }
+  .dash-write__date { display: none; }
+}
+
+/* ── 글 쓰는 화면 — 체험판(글쓰기 체험)과 같은 모양 ──
+   옅은 회색 바탕 위에 흰 카드 한 장. 제목은 크게, 탭은 밑줄, 입력칸은 둥글고 넉넉하게.
+   칸 구성(제목 + 탭 다섯)은 그대로이고 겉모습만 바꾼다. 글·카테고리·작성자 등 모든 편집 화면에 같이 적용된다. */
+/* 회색 바탕이 화면 아래 끝까지 차게 — 편집 화면(main)을 감싸는 틀을 세로로 늘어놓는 상자로 바꿔, 머리 부분을 뺀 나머지 높이를 편집 화면이 채운다.
+   (전에는 min-height: 100% 를 썼는데, 머리 부분 높이만큼 아래로 더 길어져 맨 아래에 빈 회색 띠가 생기고 미리보기 아래 끝이 화면 끝보다 위에서 끝났다) */
+.template-default__wrap:has(> .collection-edit),
+.template-default__wrap:has(> .global-edit) {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+.template-default__wrap > .collection-edit,
+.template-default__wrap > .global-edit {
+  flex: 1 0 auto;
+}
+.collection-edit,
+.global-edit {
+  background: #f4f5f7;
+
+  /* 위 띠 — 흰 바탕. "만든 날짜"는 글 쓸 때 필요 없어 숨긴다 (상태 · 마지막 수정만 남긴다) */
+  .doc-controls {
+    background: #fff;
+  }
+  .doc-controls__meta > li.doc-controls__value-wrap:last-child {
+    display: none;
+  }
+  /* 미리보기 — 눈 그림만 있던 단추에 글자를 붙인다 */
+  #live-preview-toggler {
+    width: auto;
+    height: 40px;
+    padding: 0 14px 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid #d5d9df;
+    border-radius: 10px;
+    background: #fff;
+    /* 눈 그림은 단추 가운데에 겹쳐 놓이는 방식이라 글자와 포개진다 — 그림을 빼고 글자만 둔다 */
+    svg {
+      display: none;
+    }
+    padding: 0 16px;
+    &::after {
+      content: "미리보기";
+      font-size: 0.95rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    &:hover,
+    &.live-preview-toggler--active {
+      border-color: var(--admin-accent);
+      color: var(--admin-accent);
+    }
+  }
+  /* 발행하기 — 크게 */
+  .doc-controls .form-submit .btn {
+    height: 40px;
+    padding: 0 20px;
+    border-radius: 10px;
+    font-weight: 700;
+  }
+
+  /* 흰 카드 */
+  .document-fields__edit {
+    padding-top: 20px;
+    padding-bottom: 20px; /* 미리보기를 켰든 껐든 카드 아래에 20px */
+  }
+  .document-fields__fields {
+    /* 내용이 짧은 탭에서도 카드가 화면 아래까지 내려오게 — 화면 높이에서 위 띠와 위아래 여백 20px 씩을 뺀 만큼 */
+    max-width: 880px;
+    margin: 0 auto;
+    padding: 28px;
+    border: 1px solid #e3e6ea;
+    border-radius: 16px;
+    background: #fff;
+  }
+  @media (max-width: 640px) {
+    .document-fields__fields {
+      padding: 20px 16px;
+    }
+  }
+
+  /* 칸 이름 */
+  .field-label {
+    font-weight: 700;
+  }
+
+  /* 입력칸 — 둥글고 넉넉하게, 누르면 강조색 테두리 */
+  /* 고르는 칸(react-select) 안의 검색용 입력칸은 건드리지 않는다 — 여기에 여백을 주면 칸 전체가 커진다 */
+  .field-type input:not([type="checkbox"]):not([type="radio"]):not(.rs__control input),
+  .field-type textarea {
+    border-radius: 10px;
+    padding: 11px 14px;
+    line-height: 1.6;
+    transition: border-color 0.15s, box-shadow 0.15s;
+    &:focus {
+      border-color: var(--admin-accent);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--admin-accent) 14%, transparent);
+    }
+  }
+  .field-type input:not([type="checkbox"]):not([type="radio"]):not(.rs__control input) {
+    height: 46px;
+  }
+  .rs__control {
+    min-height: 46px;
+    border-radius: 10px;
+    /* 칸이 좁을 때(미리보기를 켰을 때) 지우기·펼치기 단추가 아랫줄로 떨어지지 않게 한 줄로 묶고, 긴 이름은 말줄임 */
+    flex-wrap: nowrap;
+  }
+  .rs__control .value-container,
+  .rs__control .rs__value-container {
+    min-width: 0;
+    flex: 1 1 auto;
+    flex-wrap: nowrap;
+    overflow: hidden;
+  }
+  .rs__control .rs__indicators {
+    flex: none;
+  }
+  .relationship__wrap {
+    align-items: stretch;
+  }
+  /* 고르는 칸 오른쪽에 "+" 단추가 붙어 있을 때 — 맞닿는 모서리는 각지게 */
+  .relationship--allow-create .rs__control {
+    border-radius: 10px 0 0 10px;
+  }
+  .relationship-add-new__add-button {
+    height: 100%;
+    min-height: 46px;
+    border-radius: 0 10px 10px 0;
+  }
+
+  /* 글 제목 — 카드 맨 위, 크게. 글 화면에만 적용한다 (이미지 · 카테고리 등 다른 화면의 첫 칸까지 커지지 않게) */
+  &.collection-edit--posts .document-fields__fields > .field-type.text:first-child input {
+    height: 54px;
+    padding: 14px 16px;
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+
+  /* 탭 — 카드 안쪽 폭에 맞추고, 고른 탭은 강조색 밑줄 */
+  /* Payload 는 탭 줄을 화면 끝까지 빼려고 좁은 화면용 폭·여백을 따로 준다 — 카드 안에서는 모두 0 으로 눌러 둔다 */
+  .tabs-field {
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    min-width: 0;
+  }
+  .tabs-field__tabs-wrap {
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    border-bottom: 1px solid #e3e6ea;
+  }
+  .tabs-field__tabs {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+    max-width: 100%;
+    gap: 4px;
+    /* 좁은 화면에서 탭이 카드 밖으로 넘치지 않게 — 탭 줄만 옆으로 민다 */
+    overflow-x: auto;
+    scrollbar-width: none;
+    &::-webkit-scrollbar {
+      display: none;
+    }
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+  .tabs-field__tab-button {
+    margin: 0 0 -1px;
+    padding: 11px 14px;
+    border-bottom: 2px solid transparent;
+    font-size: 0.97rem;
+    font-weight: 700;
+    color: #8a919c;
+    opacity: 1;
+    white-space: nowrap;
+    &::after {
+      display: none;
+    }
+    &:hover {
+      color: #111418;
+    }
+  }
+  .tabs-field__tab-button--active {
+    color: var(--admin-accent);
+    border-bottom-color: var(--admin-accent);
+  }
+  .tabs-field__content-wrap {
+    padding: 20px 0 0;
+  }
+  .tabs-field__tab {
+    padding: 0;
+    width: 100%;
+  }
+  /* 탭 맨 위 안내 문장 — 옅은 상자 */
+  .tabs-field__tab > .field-description {
+    padding: 11px 14px;
+    border-radius: 10px;
+    background: #f4f6f9;
+    color: #4b5360;
+    line-height: 1.6;
+    word-break: keep-all;
+  }
+
+  /* 여러 개 넣는 칸(핵심 포인트 · FAQ · 태그 …) — 줄마다 둥근 상자, 추가 단추는 점선 */
+  .array-field__row {
+    border-color: #e3e6ea;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+  .array-field__row .collapsible__toggle-wrap {
+    background: #f7f8fa;
+  }
+  .btn.array-field__add-row {
+    display: flex;
+    width: 100%;
+    justify-content: center;
+    margin-top: 10px;
+    padding: 10px 14px;
+    border: 1.5px dashed #cdd3db;
+    border-radius: 10px;
+    background: #fff;
+    font-weight: 700;
+    transition: color 0.15s, border-color 0.15s;
+    &:hover {
+      color: var(--admin-accent);
+      border-color: var(--admin-accent);
+    }
+  }
+
+  /* 날짜 칸 오른쪽의 지우기(×) · 달력 그림 — 칸 높이를 46px 로 키웠으니 세로 가운데로 다시 맞춘다 (원래는 위에서 10px 고정) */
+  .date-time-picker__icon-wrap > * {
+    top: 23px;
+    transform: translateY(-50%);
+  }
+
+  /* 칸 아래 설명 — 문장 사이에 넣은 줄바꿈을 그대로 보여 준다 */
+  .field-description {
+    white-space: pre-line;
+  }
+
+  /* 사진 올리는 칸 — 단추 사이의 "또는" 을 단추와 같은 높이 가운데에 */
+  .upload__dropzoneContent__buttons {
+    align-items: center;
+  }
+  .upload__dropzoneContent__orText {
+    line-height: 1;
+  }
+
+  .dropzone {
+    border-style: dashed;
+    border-color: #cdd3db;
+    border-radius: 12px;
+  }
+
+  /* 본문 편집기 — 도구 줄 위쪽 모서리를 둥글게 */
+  .rich-text-lexical .fixed-toolbar {
+    border-radius: 10px 10px 0 0;
+  }
+}
+
+/* 맨 위 띠 — 글 제목이 길면 경로 글자가 줄지 않아 오른쪽 계정 아이콘이 화면 밖으로 밀렸다 (휴대폰에서 화면이 옆으로 움직임).
+   경로 쪽이 줄어들 수 있게 하고, 마지막 글자(글 제목)는 말줄임으로 자른다 */
+.app-header__step-nav-wrapper,
+.app-header__step-nav {
+  min-width: 0;
+}
+.app-header__step-nav-wrapper {
+  flex: 1 1 auto;
+}
+.app-header__step-nav .step-nav__last {
+  min-width: 0;
+  flex: 0 1 auto;
+  text-overflow: ellipsis;
+}
+
+/* 여러 개 넣는 칸의 이름(핵심 포인트 · 자주 묻는 질문 …) — Payload 는 제목처럼 크게 쓰는데, 다른 칸 이름과 같은 크기로 맞춘다.
+   오른쪽 "모두 접기 · 모두 표시" 는 좁은 칸에서 두 줄로 꺾이지 않게 한다 */
+.collection-edit,
+.global-edit {
+  .array-field__title,
+  .array-field__title .field-label,
+  .blocks-field__title,
+  .blocks-field__title .field-label {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    line-height: 1.35;
+    letter-spacing: 0;
+  }
+  .array-field__header-wrap {
+    align-items: flex-start;
+    gap: 12px;
+  }
+  .array-field__header-actions {
+    flex: none;
+    white-space: nowrap;
+  }
+}
+
+/* 칸 이름 아랫줄 설명 (components/admin/HintLabel.tsx) — 이름 다음 줄에 옅고 가늘게 */
+.field-label .field-hint {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.9em;
+  font-weight: 500;
+  line-height: 1.5;
+  color: #8a919c;
+  word-break: keep-all;
+}
+/* Payload 이름표는 이름과 별을 옆으로 늘어놓는 방식(flex)이라 설명도 같은 줄에 붙는다 — 설명이 있는 이름표만 줄 단위로 바꾼다 */
+.field-label:has(.field-hint) {
+  display: block;
+}
+
+/* 본문 편집기 도구 줄 — 강조 박스·단계별 안내 등을 넣는 단추는 네모 세 개 그림뿐이라 무슨 단추인지 알기 어렵다. 옆에 글자를 붙인다 */
+.rich-text-lexical .toolbar-popup__dropdown-blocks {
+  width: auto;
+  gap: 4px;
+  padding: 0 8px;
+  &::after {
+    content: "서식 넣기";
+    order: 1;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  .toolbar-popup__dropdown-caret {
+    order: 2;
+  }
+}
+
+/* 본문 편집기 메뉴 — 설정으로 못 바꾸는 것만 여기서 손본다.
+   ① 표: Payload 표 기능의 넣기 단추("Table")는 영어 창을 띄운다. 창 없이 바로 넣는 단추(quickTable, components/admin/lexical/QuickTable.client.tsx)를
+      따로 두었으니 원래 단추는 도구 줄 · "/" 메뉴 양쪽에서 숨긴다
+   ② 소제목: 큰 것(h2)·작은 것(h3) 이름이 같아서 앞에 "큰" · "작은" 을 붙인다 → 큰 소제목 / 작은 소제목 */
+.toolbar-popup__dropdown-item-table,
+.slash-menu-popup__item-table {
+  display: none !important;
+}
+.toolbar-popup__dropdown-item-h2 .text::before {
+  content: "큰 ";
+}
+.toolbar-popup__dropdown-item-h3 .text::before {
+  content: "작은 ";
+}
+
+/* 표 안 칸 메뉴 — 문구가 영어로 코드에 박혀 있어("Insert row above" …) 글자를 가리고 한국어를 대신 보여 준다.
+   항목마다 붙어 있는 data-test-id 로 고른다. 블로그 글에 쓸 일이 없는 것(첫 칸 고정 · 줄무늬)은 숨긴다 */
+.table-action-menu-dropdown .item {
+  .text {
+    font-size: 0;
+    &::after {
+      font-size: 0.95rem;
+    }
+  }
+  &[data-test-id="table-insert-row-above"] .text::after { content: "위에 줄 추가"; }
+  &[data-test-id="table-insert-row-below"] .text::after { content: "아래에 줄 추가"; }
+  &[data-test-id="table-insert-column-before"] .text::after { content: "왼쪽에 칸 추가"; }
+  &[data-test-id="table-insert-column-after"] .text::after { content: "오른쪽에 칸 추가"; }
+  &[data-test-id="table-delete-rows"] .text::after { content: "이 줄 지우기"; }
+  &[data-test-id="table-delete-columns"] .text::after { content: "이 칸 지우기"; }
+  &[data-test-id="table-delete"] .text::after { content: "표 지우기"; }
+  &[data-test-id="table-merge-cells"] .text::after { content: "칸 합치기"; }
+  &[data-test-id="table-unmerge-cells"] .text::after { content: "칸 나누기"; }
+  &[data-test-id="table-row-header"] .text::after { content: "이 줄을 제목 줄로 (다시 누르면 해제)"; }
+  &[data-test-id="table-column-header"] .text::after { content: "이 칸을 제목 칸으로 (다시 누르면 해제)"; }
+  &[data-test-id="table-freeze-first-column"],
+  &[data-test-id="table-row-striping"] {
+    display: none;
+  }
+}
+
+/* 여러 개 넣는 칸의 "필드 복사 · 필드 붙여넣기"(칸 이름 옆 … 메뉴)와 줄 메뉴의 "행 복사 · 행 붙여넣기" 는 숨긴다 —
+   다른 글의 같은 칸으로 내용을 옮기는 기능인데 쓰임새를 알기 어렵고, 블로그 글쓰기에서는 쓸 일이 거의 없다.
+   줄 메뉴의 나머지(위·아래로 이동, 아래에 추가, 복제, 제거)는 그대로 둔다 */
+.clipboard-action__popup,
+.array-actions__copy,
+.array-actions__paste {
+  display: none !important;
+}
+
+/* 처음 화면 — "글" 카드만 숨긴다. 맨 위 웹블로그 상자(DashboardWrite)에 새 글 쓰기 · 글 목록 · 최근 글이 다 있어 같은 길이 두 번 나온다.
+   푸른안과는 웹블로그 묶음에 카테고리 · 의료진 · 블로그 메인 · 병원 정보도 함께 있어서 묶음째가 아니라 글 카드 한 칸만 숨긴다. 왼쪽 메뉴의 "글" 은 그대로 둔다 */
+.collections__card-list > li:has(#card-posts) {
+  display: none;
+}
+/* 처음 화면 — "홈페이지" 카드 묶음은 통째로 숨긴다. 맨 위 홈페이지 상자에 상담 문의 · 공지사항 · 자주묻는질문 · 팝업 버튼이 모두 있어 같은 길이 두 번 나온다 */
+.collections__group:has(#card-inquiries) {
+  display: none;
+}
+
+/* ── 이미지 보관함 — 사진 올리는 화면을 단순하게 ──
+   ① 올리기 단추는 "사진 올리기" 하나만: 한 장씩 올리는 "새로 만들기"(…/media/create 로 가는 단추)를 목록 머리줄에서 숨긴다.
+      "사진 올리기" 창은 한 장이든 여러 장이든 같이 쓴다
+   ② "모두 수정": 여러 장의 사진 설명을 한꺼번에 같은 글로 채우는 기능 — 사진마다 설명이 달라야 해서 쓸 일이 없다
+   ③ 초점: 사진을 잘라 쓸 때 가운데로 삼을 점을 정하는 기능(사진 한가운데의 + 표시) — 설명 없이는 알기 어려워 숨긴다. 숨기면 늘 사진 가운데를 기준으로 잘린다.
+      (설정에서 끄면 DB 구조 변경이 되어, 화면에서만 가린다) */
+.list-header a[href$="/collections/media/create"] {
+  display: none !important;
+}
+.edit-many-bulk-uploads {
+  display: none !important;
+}
+.edit-upload__focalPoint,
+.edit-upload__sidebar .edit-upload__groupWrap ~ .edit-upload__groupWrap {
+  display: none !important;
+}
+
+/* 목록 표 — ① 줄 안의 글자를 세로 가운데로 맞춘다 (이미지 보관함은 첫 칸에 작은 사진이 있어 그 칸만 글자가 아래로 내려가 보였다)
+   ② 칸 이름에는 아랫줄 설명과 필수 별을 달지 않는다 (HintLabel 을 쓴 칸은 표 머리에도 설명이 따라 나와 두 줄이 됐다) */
+.table table td,
+.table table th {
+  vertical-align: middle;
+}
+.table table th .field-hint,
+.table table th .required {
+  display: none;
+}
+
+/* 목록 위의 "열" 단추 — 표에 보일 칸을 고르는 기능인데, 누르면 ID · URL · MIME Type · 크기별 주소 같은 개발자용 칸 수십 개가 쏟아진다.
+   고객이 고를 일이 없어 단추와 펼침 영역을 숨긴다 (보이는 칸은 컬렉션마다 defaultColumns 로 정해 둔다). "필터" 는 그대로 둔다 */
+.list-controls__toggle-columns,
+#toggle-list-columns,
+#list-controls-columns,
+.list-controls__columns {
+  display: none !important;
+}
+
+/* 사진 자르기 창 — "너비 (px) · 높이 (px)" 이름과 그 아래 입력칸 사이를 띄운다 (기본은 바짝 붙어 있다) */
+.edit-upload__input input {
+  margin-top: 6px;
+}
+
+/* 글 화면의 카드만 화면 높이를 채운다 (오른쪽 미리보기와 높이를 맞추려는 것) — 칸이 한두 개뿐인 다른 화면(관리자 · 카테고리 등)에서는 내용만큼만 */
+.collection-edit--posts .document-fields__fields {
+  min-height: calc(100vh - var(--doc-controls-height) - 40px);
+}
+
+/* 관리자 계정 화면 — 이메일 · 비밀번호 영역(Payload 가 카드 밖 위쪽에 따로 그린다)을 아래 카드와 같은 폭의 흰 카드로 맞춘다 */
+.collection-edit .auth-fields {
+  max-width: 880px;
+  margin: 20px auto 0;
+  padding: 28px;
+  border: 1px solid #e3e6ea;
+  border-radius: 16px;
+  background: #fff;
+}
+
+/* 화면 위 오른쪽의 탭 줄(수정 · 수정 기록 …) — 탭이 "수정" 하나뿐이면 숨긴다.
+   고를 다른 탭이 없는데 단추처럼 보여서 "왜 있는지" 헷갈린다. 탭이 둘 이상인 화면(글: 수정 · 수정 기록)에서는 그대로 보인다 */
+.doc-tabs__tabs:has(> :only-child) {
+  display: none;
+}
+
+/* ───────────── 휴대폰 · 태블릿 폭 ─────────────
+   미리보기: 넓은 화면에서 미리보기를 켜 둔 채 휴대폰으로 열면, 미리보기 창이 화면을 다 차지해 글 쓰는 칸이 사라진다
+   (Payload 기본이 이 폭에서 미리보기 창을 100% 로 넓힌다). 좁은 화면에서는 미리보기 창과 단추를 숨기고 글 쓰는 칸만 둔다.
+   발행한 글은 "내 블로그 보기"로 확인할 수 있다 */
+@media (max-width: 1024px) {
+  .live-preview-window,
+  #live-preview-toggler {
+    display: none !important;
+  }
+  .collection-edit__main--is-live-previewing,
+  .global-edit__main--is-live-previewing {
+    width: 100% !important;
+  }
+  .collection-edit__main--is-live-previewing::after,
+  .global-edit__main--is-live-previewing::after {
+    display: none;
+  }
+}
+
+/* 입력칸 글자 크기: 아이폰은 16px 보다 작은 입력칸을 누르면 화면을 저절로 확대한다 (쓰고 나서 다시 줄여야 한다).
+   휴대폰 폭에서는 입력칸 글자를 16px 로 맞춘다 */
+@media (max-width: 768px) {
+  .template-default input:not([type="checkbox"]):not([type="radio"]),
+  .template-default textarea,
+  .template-default select,
+  .template-default .rich-text-lexical .ContentEditable__root,
+  .template-minimal input:not([type="checkbox"]):not([type="radio"]) {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 768px) {
+  /* 목록에서 글을 골랐을 때 화면 아래에 뜨는 줄(몇 개 골랐는지 · 수정 · 발행 · 삭제).
+     한 줄에 다 넣으려다 "삭제"가 화면 밖으로 나가고 "N개 선택됨"이 한 글자씩 세로로 꺾였다 — 두 줄로 접히게 한다 */
+  .collection-list__list-selection {
+    left: 0;
+    box-sizing: border-box;
+    padding: 12px 16px;
+    border-top: 1px solid #e3e6ea;
+  }
+  /* 아무것도 고르지 않았을 때는 빈 줄이 남지 않게 숨긴다 */
+  .collection-list__list-selection:not(:has(.list-selection)) {
+    display: none;
+  }
+  .collection-list__list-selection .list-selection {
+    flex-wrap: wrap;
+    margin: 0;
+    row-gap: 6px;
+  }
+  .collection-list__list-selection .list-selection > * {
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .collection-list__list-selection .list-selection__actions {
+    flex-wrap: wrap;
+  }
+}
+
+@media (max-width: 480px) {
+  /* 글 화면의 탭 다섯 개(카테고리 · 요약 · 본문 · FAQ·출처 · 태그·관련 글)가 옆으로 밀지 않아도 한 줄에 다 보이게 좌우 여백을 줄인다 */
+  .collection-edit .tabs-field__tab-button,
+  .global-edit .tabs-field__tab-button {
+    padding-left: 8px;
+    padding-right: 8px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* 내 계정 화면의 구분선 — Payload 기본이 화면보다 길게 그려서 휴대폰에서 화면 전체가 옆으로 넓어진다 (글자가 작게 보인다) */
+  .payload-settings::before,
+  .payload-settings::after {
+    left: 0;
+    width: 100%;
+  }
+}
+
+/* 대시보드 아래 여백 — 마지막 카드 밑에 20px (카드 묶음 자체에 6px 이 있어 14px 을 더한다). 휴대폰 폭도 같게 */
+.dashboard.gutter {
+  padding-bottom: 14px;
+}
+.dashboard .collections__group:last-child {
+  margin-bottom: 0;
+}
+
+/* ───────────── 대시보드 카드 꾸미기 ─────────────
+   맨 위 "새 글 쓰기" 영역과 같은 결로 맞춘다: 흰 바탕 · 둥근 모서리 16px · 옅은 테두리.
+   카드마다 앞에 아이콘(강조색), 이름 아래에 무엇을 하는 곳인지 한 줄 설명을 붙인다.
+   아이콘은 그림 파일 없이 여기 적은 선 그림을 마스크로 써서 강조색으로 칠한다 (사이트 강조색을 바꾸면 같이 바뀐다).
+   카드를 늘리거나 이름(slug)을 바꾸면 아래 목록에 한 줄을 더한다 — 목록에 없는 카드는 아이콘 · 설명 없이 이름만 나온다 */
+.dashboard .collections__label {
+  margin: 0 0 12px;
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: #111418;
+}
+.dashboard .card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 84px;
+  padding: 18px;
+  border: 1px solid #e3e6ea;
+  border-radius: 16px;
+  background: #fff;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+}
+.dashboard .card:hover {
+  border-color: var(--admin-accent);
+  box-shadow: 0 6px 18px rgba(17, 20, 24, 0.07);
+  transform: translateY(-1px);
+}
+/* 아이콘 자리 — 옅은 강조색 네모 */
+.dashboard .card::before {
+  content: "";
+  flex: 0 0 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--admin-accent-tint);
+}
+/* 아이콘 — 네모 한가운데에 겹쳐 놓는다 */
+.dashboard .card::after {
+  content: "";
+  position: absolute;
+  left: 30px; /* 카드 안쪽 여백 18 + (네모 44 - 아이콘 20) / 2 */
+  top: 50%;
+  width: 20px;
+  height: 20px;
+  margin-top: -10px;
+  background: var(--admin-accent);
+  -webkit-mask: var(--card-icon) center / contain no-repeat;
+  mask: var(--card-icon) center / contain no-repeat;
+  pointer-events: none;
+}
+.dashboard .card__title {
+  flex: 1 1 auto;
+  min-width: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: #111418;
+}
+/* 이름 아래 한 줄 설명 */
+.dashboard .card__title::after {
+  content: var(--card-desc, "");
+  display: block;
+  margin-top: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #6b7380;
+}
+#card-categories {
+  --card-desc: "글을 나누는 주제";
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z'/%3E%3C/svg%3E");
+}
+#card-doctors {
+  --card-desc: "글쓴이로 표시할 사람";
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8z'/%3E%3Cpath d='M4 20c0-3.5 3.6-5.5 8-5.5s8 2 8 5.5'/%3E%3C/svg%3E");
+}
+#card-media {
+  --card-desc: "글에 올린 사진 모음";
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 4h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'/%3E%3Cpath d='M8.5 11a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3z'/%3E%3Cpath d='M21 16l-5-5-9 9'/%3E%3C/svg%3E");
+}
+#card-users {
+  --card-desc: "로그인할 수 있는 계정";
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 11h10a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2z'/%3E%3Cpath d='M8 11V8a4 4 0 0 1 8 0v3'/%3E%3C/svg%3E");
+}
+#card-clinic {
+  --card-desc: "이름 · 연락처 · 주소";
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 21V5a1 1 0 0 1 1-1h9a1 1 0 0 1 1 1v16'/%3E%3Cpath d='M15 10h4a1 1 0 0 1 1 1v10'/%3E%3Cpath d='M3 21h18'/%3E%3Cpath d='M8 8h3'/%3E%3Cpath d='M8 12h3'/%3E%3Cpath d='M8 16h3'/%3E%3C/svg%3E");
+}
+#card-home {
+  --card-desc: "웹블로그 첫 화면 구성";
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-7 9 7'/%3E%3Cpath d='M5 10v10h14V10'/%3E%3Cpath d='M10 20v-6h4v6'/%3E%3C/svg%3E");
+}
+#card-traffic {
+  --card-desc: "방문 수와 들어온 경로";
+  /* 막대 그래프 — 선이 아니라 속을 채운 막대 세 개 */
+  --card-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='black'%3E%3Crect x='3.5' y='12' width='4.5' height='8.5' rx='1'/%3E%3Crect x='9.75' y='4' width='4.5' height='16.5' rx='1'/%3E%3Crect x='16' y='9' width='4.5' height='11.5' rx='1'/%3E%3C/svg%3E");
+}
+/* 카드 묶음의 왼쪽 · 오른쪽 끝을 위 "새 글 쓰기" 영역과 맞춘다 (묶음 틀의 좌우 여백 6px 을 없앤다) */
+.dashboard .widget {
+  /* Payload 가 이 여백을 요소에 직접 적어 두어서 !important 로 덮는다 */
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+/* 묶음 제목("설정" · "통계")과 카드 사이는 12px */
+.dashboard .collections__label {
+  line-height: 1.4;
+}
+.dashboard .collections__group {
+  gap: 0;
+}
+.dashboard .collections__card-list {
+  margin-top: 0;
+}
+
+/* 카드 칸 나눔 — 카드 하나가 240px 보다 좁아지지 않는 만큼만 한 줄에 놓는다 (넓은 화면 4칸, 태블릿 2~3칸, 휴대폰 1칸).
+   전에는 400px 대 휴대폰에서 두 칸으로 나뉘어, 아이콘 · 설명 · "+" 단추가 들어갈 폭이 모자라 오른쪽이 넘쳤다 */
+.dashboard .collections__card-list {
+  grid-template-columns: repeat(auto-fill, minmax(min(240px, 100%), 1fr));
+}
+
+/* 메인 페이지 · 회사 정보 화면의 점 세 개 메뉴 — 안에 "발행 내리기" 하나뿐인데, 눌러도 메인 페이지는 사라지지 않고
+   마지막 내용 그대로 보여서 무엇을 하는 단추인지 헷갈린다. 이 화면들에서는 메뉴를 숨긴다 (글 화면의 메뉴는 그대로) */
+/* 이 화면들의 틀에는 "global-edit--이름" class 가 붙는다 (예: global-edit--home) */
+[class*="global-edit--"] .doc-controls__popup {
+  display: none;
+}
+
+/* ── 푸른안과 전용: 유입 관리 홈페이지/웹블로그 구분 칩, 시간대별 차트 (components/blog/admin/TrafficView.tsx) ── */
+.traffic__tabs {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 18px;
+}
+/* 구분 칩(전체·홈페이지·웹블로그)은 기간 칩과 세로줄로 나눈다 */
+.traffic__scopes {
+  padding-right: 18px;
+  border-right: 1px solid var(--theme-elevation-200);
+}
+
+/* 시간대별 차트: 24칸 막대, 6시간마다 라벨 */
+.traffic__hourly {
+  display: grid;
+  grid-template-columns: repeat(24, 1fr);
+  gap: 3px;
+  height: 120px;
+  align-items: end;
+}
+.traffic__hour {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+}
+.traffic__hour-bar {
+  width: 100%;
+  border-radius: 3px 3px 1px 1px;
+  background: var(--admin-accent);
+  opacity: 0.85;
+}
+.traffic__hour-label {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  margin-top: 4px;
+  font-size: 11px;
+  color: var(--theme-elevation-500);
+  white-space: nowrap;
+}
+.traffic__hourly { margin-bottom: 20px; }
 
 /* 컬렉션 설명문(admin.description)의 줄바꿈(\n)을 그대로 표시 */
 .custom-view-description { white-space: pre-line; }

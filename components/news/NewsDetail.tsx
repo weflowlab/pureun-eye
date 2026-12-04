@@ -21,12 +21,17 @@ export default function NewsDetail({ post, basePath, prev, next }: Props) {
         <h2 className={styles.title}>{post.title}</h2>
         <p className={styles.meta}>
           <span>{post.date.replaceAll("-", ".")}</span>
-          <span>조회 {post.views}</span>
+          {post.views !== undefined && <span>조회 {post.views}</span>}
         </p>
       </header>
 
       {/* 대표 이미지 */}
-      {post.thumbnail && <Placeholder label={post.thumbnail} aspectRatio="16 / 9" className={styles.thumbnail} />}
+      {post.image ? (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={post.image.url} alt={post.image.alt} width={post.image.width} height={post.image.height} className={`${styles.thumbnail} ${styles.image}`} />
+      ) : (
+        post.thumbnail && <Placeholder label={post.thumbnail} aspectRatio="16 / 9" className={styles.thumbnail} />
+      )}
 
       {/* 본문 */}
       <div className={styles.body}>

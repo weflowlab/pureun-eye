@@ -1,7 +1,8 @@
 import type { ComponentType } from "react";
 import SubLayout from "./SubLayout";
 import Board from "@/components/news/Board";
-import { NEWS_CATEGORIES, getNewsList } from "@/lib/news";
+import { NEWS_CATEGORIES } from "@/lib/news";
+import { getNotices } from "@/lib/notices";
 import { VISION_PAGES } from "@/components/clinic/vision";
 import { DISEASE_PAGES } from "@/components/clinic/disease";
 import { RETINA_PAGES } from "@/components/clinic/retina";
@@ -15,15 +16,16 @@ import OnlinePage from "@/components/clinic/contact/OnlinePage";
 export type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 export type SubPageProps = { path: string; searchParams: SearchParams };
 
-// 커뮤니티 — 공지사항 목록
-function NoticePage({ path, searchParams }: SubPageProps) {
+// 커뮤니티 — 공지사항 목록 (관리자 '홈페이지 → 공지사항')
+async function NoticePage({ path, searchParams }: SubPageProps) {
+  const posts = await getNotices();
   return (
     <SubLayout path={path}>
       <Board
         heading={{ strong: "푸른안과", rest: "소식" }}
         sub="진료 일정과 병원 소식을 알려 드립니다."
         basePath={path}
-        posts={getNewsList()}
+        posts={posts}
         categories={NEWS_CATEGORIES}
         searchParams={searchParams}
       />

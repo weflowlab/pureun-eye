@@ -6,11 +6,13 @@ import { clinic as mockClinic } from "../lib/mock";
 import * as defaults from "../lib/clinicDefaults";
 
 // {label, href} 링크 배열 필드
-const links = (name: string, label: string) => ({
+// 괄호로 붙어 있던 설명은 이름 아랫줄로 내린다 (이름 옆에 두면 휴대폰에서 두 줄로 꺾인다)
+const links = (name: string, label: string, description?: string) => ({
   name,
   label,
   type: "array" as const,
   labels: { singular: "링크", plural: "링크" },
+  admin: { description },
   fields: [
     { name: "label", label: "이름", type: "text" as const, required: true },
     { name: "href", label: "주소", type: "text" as const, required: true },
@@ -30,7 +32,8 @@ export const Clinic: GlobalConfig = {
   slug: "clinic",
   label: "병원 정보",
   access: { read: () => true },
-  admin: { group: "공통" },
+  // 블로그 화면(맨 아래 병원 정보·상담 버튼·글 하단 문구·구조화 데이터)에만 쓰인다. 홈페이지 페이지들은 코드에 적힌 값을 쓴다
+  admin: { hideAPIURL: true, /* 개발자용 "API" 탭을 숨긴다 */ group: "웹블로그", description: "블로그 화면(맨 아래 병원 정보, 상담 버튼, 글 하단 문구)에 쓰입니다." },
   fields: [
     {
       type: "tabs",
@@ -102,10 +105,11 @@ export const Clinic: GlobalConfig = {
           label: "채널·링크",
           fields: [
             { name: "consultUrl", label: "상담·예약 버튼 연결 주소 (기본: /contact/online)", type: "text", required: true },
-            { name: "kakaoChannelUrl", label: "카카오채널 주소", type: "text" },
-            links("sns", "채널 링크 (푸터)"),
-            links("legalLinks", "하단 법적 링크 (개인정보처리방침 등)"),
-            links("homepageMenu", "홈페이지 메뉴 (전체 메뉴 시트에 표시)"),
+            // 화면 어디에도 쓰이지 않는 칸이라 숨긴다 (DB 칸은 그대로 둔다)
+            { name: "kakaoChannelUrl", label: "카카오채널 주소", type: "text", admin: { hidden: true } },
+            links("sns", "채널 링크", "블로그 맨 아래에 표시됩니다."),
+            links("legalLinks", "하단 법적 링크", "개인정보처리방침 등"),
+            links("homepageMenu", "홈페이지 메뉴", "블로그 전체 메뉴 화면에 표시됩니다."),
           ],
         },
       ],
