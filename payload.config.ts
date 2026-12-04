@@ -237,16 +237,34 @@ export default buildConfig({
     : [],
   sharp,
   // 운영 마이그레이션: Postgres 조언 잠금(advisory lock)으로 한 번에 한 프로세스만 실행. 이미 적용된 것은 Payload 가 건너뛴다.
+  // 잠금은 반드시 직접 연결로 잡는다 (2026-12-04 배포 실패로 확인):
+  //   운영 DATABASE_URI 는 Neon 연결 공유(pooler, PgBouncer 트랜잭션 방식) 주소라 쿼리마다 실제 연결이 바뀌어 세션 잠금이 유지되지 않는다.
+  //   그래서 빌드 워커 3개가 같은 마이그레이션을 동시에 돌렸고, 먼저 끝낸 1개 말고는 "이미 있음" 오류로 빌드가 멈췄다.
+  //   잠금만 주소에서 "-pooler" 를 뺀 직접 연결로 잡는다. 마이그레이션 자체는 Payload 연결(pooler)로 돈다 — 한 마이그레이션은 트랜잭션 하나라 상관없다.
+  // Payload 는 마이그레이션이 실패하면 프로세스를 바로 끝낸다(process.exit) — 여기서 다시 시도할 수 없으니 잠금이 확실해야 한다.
   onInit: async (payload) => {
-    if (process.env.NODE_ENV !== "production" || !process.env.DATABASE_URI?.startsWith("postgres")) return;
-    const db = payload.db as unknown as { pool: { connect: () => Promise<{ query: (q: string) => Promise<unknown>; release: () => void }> } };
-    const client = await db.pool.connect();
+    const uri = process.env.DATABASE_URI;
+    if (process.env.NODE_ENV !== "production" || !uri?.startsWith("postgres")) return;
+
+    // 적용할 마이그레이션이 없으면 잠금 없이 끝낸다 (서버가 새로 뜰 때마다 직접 연결을 열지 않게). 표가 아직 없으면(빈 DB) 아래로 간다
     try {
-      await client.query("select pg_advisory_lock(727001)"); // 다른 워커가 돌리는 중이면 끝날 때까지 기다린다
-      await payload.db.migrate({ migrations: migrations as never });
+      const { docs } = await payload.find({ collection: "payload-migrations", limit: 0, depth: 0, pagination: false });
+      const done = new Set(docs.map((d) => (d as { name?: string }).name));
+      if (migrations.every((m) => done.has(m.name))) return;
+    } catch {
+      /* 마이그레이션 기록 표가 없다 — 처음 배포 */
+    }
+
+    type PgClient = { connect: () => Promise<unknown>; query: (q: string) => Promise<unknown>; end: () => Promise<void> };
+    const { pg } = payload.db as unknown as { pg: { Client: new (o: { connectionString: string }) => PgClient } };
+    const lock = new pg.Client({ connectionString: uri.replace(/-pooler\./, ".") });
+    await lock.connect();
+    try {
+      await lock.query("select pg_advisory_lock(727001)"); // 다른 워커가 돌리는 중이면 끝날 때까지 기다린다
+      await payload.db.migrate({ migrations: migrations as never }); // 기다렸다 들어오면 이미 적용된 것은 건너뛴다
     } finally {
-      await client.query("select pg_advisory_unlock(727001)");
-      client.release();
+      await lock.query("select pg_advisory_unlock(727001)").catch(() => undefined);
+      await lock.end().catch(() => undefined);
     }
   },
   // 프론트/미리보기에서 쓰는 공개 URL
