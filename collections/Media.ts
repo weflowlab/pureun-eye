@@ -1,8 +1,9 @@
 // 이미지 업로드 컬렉션. 글 썸네일, 본문 이미지, 의료진 사진, 배너, 메인 팝업에 사용.
-// 저장소: BLOB_READ_WRITE_TOKEN 이 있으면 Vercel Blob (payload.config.ts 의 플러그인이 staticDir 대신 처리), 없으면 public/media.
+// 저장소: Neon Object Storage 접속 정보가 있으면 버킷, 아니면 BLOB_READ_WRITE_TOKEN 이 있으면 Vercel Blob (payload.config.ts 의 플러그인이 staticDir 대신 처리), 둘 다 없으면 public/media.
 import path from "path";
 import { fileURLToPath } from "url";
 import type { CollectionConfig } from "payload";
+import { storageEnabled } from "../lib/objectStorage";
 
 const dirname = path.dirname(fileURLToPath(import.meta.url));
 
@@ -14,8 +15,8 @@ export const Media: CollectionConfig = {
   // 화면 주소(/admin/collections/media)와 사진 고르기 창은 그대로 동작한다
   admin: { hideAPIURL: true, /* 개발자용 "API" 탭을 숨긴다 */ group: false, defaultColumns: ["filename", "alt", "updatedAt"] }, // 목록에는 파일 이름 · 사진 설명 · 수정한 날짜만
   upload: {
-    // Blob 을 쓸 때는 로컬 폴더를 비워 둔다. public/media 를 그대로 두면 같은 이름의 스톡 파일 때문에 업로드 파일명에 "-1" 이 붙는다.
-    staticDir: process.env.BLOB_READ_WRITE_TOKEN ? path.resolve(dirname, "../.payload-media-tmp") : path.resolve(dirname, "../public/media"),
+    // 버킷·Blob 을 쓸 때는 로컬 폴더를 비워 둔다. public/media 를 그대로 두면 같은 이름의 스톡 파일 때문에 업로드 파일명에 "-1" 이 붙는다.
+    staticDir: storageEnabled || process.env.BLOB_READ_WRITE_TOKEN ? path.resolve(dirname, "../.payload-media-tmp") : path.resolve(dirname, "../public/media"),
     // 사진만 올릴 수 있다 — 동영상 · 문서는 막는다. 동영상 한 편이 글 수백 편만큼 저장 공간을 차지해서, 동영상은 유튜브 등에 올리고 링크로 넣는다
     mimeTypes: ["image/*"],
     // 업로드 시점에 가볍게 저장: 원본은 가로 1600px 이하로 줄이고 WebP(품질 82)로 변환.

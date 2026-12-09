@@ -1,6 +1,7 @@
 import type { NextConfig } from "next";
 import { withPayload } from "@payloadcms/next/withPayload";
 import { MENU, groupHref } from "./lib/site";
+import { FILES_PATH, STORAGE_BUCKET } from "./lib/objectStorage";
 
 const nextConfig: NextConfig = {
   // 대메뉴 주소(/about 등)는 첫 하위 페이지로, 이전 주소는 새 주소로 이동
@@ -21,6 +22,15 @@ const nextConfig: NextConfig = {
       { source: "/news/:id", destination: "/community/notice/:id", permanent: true },
       { source: "/retina/referral", destination: "/community/referral", permanent: true },
     ];
+  },
+  // 업로드 사진 — 사이트 도메인 /files/… 를 Neon Object Storage 버킷으로 넘긴다 (lib/objectStorage.ts).
+  // 버킷(싱가포르)에는 CDN 이 없어 직접 부르면 느리다 → 사이트 주소로 받고 Vercel CDN 이 캐시하게 한다.
+  async rewrites() {
+    const endpoint = process.env.AWS_ENDPOINT_URL_S3;
+    return endpoint ? [{ source: `${FILES_PATH}/:path*`, destination: `${endpoint}/${STORAGE_BUCKET}/:path*` }] : [];
+  },
+  async headers() {
+    return [{ source: `${FILES_PATH}/:path*`, headers: [{ key: "Cache-Control", value: "public, max-age=86400, s-maxage=31536000" }] }];
   },
   // 이미지 최적화 끔: public/images 를 미리 WebP(가로 1600px 이하, 품질 82)로 압축해 두어
   // Vercel 이미지 최적화(/_next/image, 월 한도 있는 유료 항목)를 거칠 필요가 없다.
