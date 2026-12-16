@@ -61,7 +61,7 @@ export function RichTextContent({ content, className }: Props) {
     },
     // 표: 모바일 가로 스크롤 래퍼. 기본 변환기는 셀에 인라인 스타일(회색 테두리·8px 여백)을 박아 넣어 CSS 가 밀리므로 행·셀도 직접 그린다
     table: ({ node, nodesToJSX }) => (
-      <div className="prose-table my-6 overflow-x-auto rounded-[11px] border border-border">
+      <div className="prose-table my-6 overflow-x-auto overflow-y-hidden rounded-[11px] border border-border">
         <table>
           <tbody>{nodesToJSX({ nodes: node.children })}</tbody>
         </table>

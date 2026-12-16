@@ -472,6 +472,7 @@
     margin-top: 20px;
     padding: 0 12px 4px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x proximity;
     scroll-padding: 0 12px;
     scrollbar-width: none;
@@ -532,6 +533,7 @@
     margin: 0 -5.556%;
     padding: 0 5.556% 8px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 5.556%;
     scrollbar-width: none;

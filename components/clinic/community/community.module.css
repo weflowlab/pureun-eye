@@ -154,7 +154,7 @@
 }
 @media screen and (max-width: 768px) {
   /* 분야 칩: 한 줄로 옆으로 밀어 보기 (화면 끝까지) */
-  .chips { flex-wrap: nowrap; justify-content: flex-start; margin: 0 -5.556% 28px; padding: 0 5.556% 4px; overflow-x: auto; scrollbar-width: none; }
+  .chips { flex-wrap: nowrap; justify-content: flex-start; margin: 0 -5.556% 28px; padding: 0 5.556% 4px; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
   .chips::-webkit-scrollbar { display: none; }
   .chip { flex-shrink: 0; padding: 8px 14px; font-size: 14px; white-space: nowrap; }
   /* 분야 태그는 글자 크기만큼만, 질문 윗줄에 — 질문 첫 글자 위치가 모두 같아짐 */

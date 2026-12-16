@@ -54,7 +54,7 @@ export default function IntroPage() {
             <div className={styles.philoText} suppressHydrationWarning data-aos="fade-up" data-aos-delay="100">
               <p className={styles.body}>
                 {SITE.name} 의료진은 전문성을 추구합니다. <br />
-                그러나 동시에 그 기술이 항상 사람을 향해야 함을 믿습니다. 그래서 {SITE.name} 전 직원은 환자 한 분 한 분을 내 가족처럼 살핍니다. 꼭 필요한 검사를 놓치지 않는 꼼꼼함으로, <br />
+                그러나 동시에 그 기술이 항상 사람을 향해야 함을 믿습니다. 그래서 {SITE.name} 전 직원은 환자 한 분 한 분을 내 가족처럼 살핍니다. 꼭 필요한 검사를 놓치지 않는 꼼꼼함으로, <br className="pc_block" />
                 수술 후의 평온한 일상까지 끝까지 함께하겠습니다.
               </p>
               <div className={styles.photoCard}>

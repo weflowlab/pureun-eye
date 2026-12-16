@@ -199,7 +199,7 @@
 .sky:has(.figures) > .inner { padding-bottom: 140px; }
 
 /* ───── 비교표: 둥근 블록 격자 ───── */
-.tableWrap { overflow-x: auto; }
+.tableWrap { overflow-x: auto; overflow-y: hidden; }
 /* 폰: 표를 옆으로 넘겨 보라는 안내 */
 .swipeHint { display: none; margin-bottom: 10px; color: #8a96ad; font-size: 13px; text-align: center; }
 .grid {
@@ -376,7 +376,7 @@
 
 /* 동작 줄이기: 흐르는 카드는 손으로 넘기기 */
 @media (prefers-reduced-motion: reduce) {
-  .marquee { overflow-x: auto; }
+  .marquee { overflow-x: auto; overflow-y: hidden; }
   .marqueeTrack { animation: none; }
 }
 
@@ -461,6 +461,7 @@
     margin: 0 -5.556%;
     padding: 0 5.556% 8px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 5.556%;
     scrollbar-width: none;
@@ -523,6 +524,7 @@
     margin: 0 -5.556%;
     padding: 0 5.556% 8px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 5.556%;
     scrollbar-width: none;

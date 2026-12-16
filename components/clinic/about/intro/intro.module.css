@@ -251,6 +251,7 @@
     margin: 36px -5.556% 0;
     padding: 0 5.556% 6px;
     overflow-x: auto;
+    overflow-y: hidden;
     scroll-snap-type: x mandatory;
     scroll-padding: 0 5.556%;
     scrollbar-width: none;

@@ -24,7 +24,7 @@ const TRUST = {
   cataract: {
     title: "*푸른안과 백내장 클리닉*이 함께합니다",
     items: [
-      { num: "60,000", unit: "례 이상", title: "백내장 수술 경험", desc: `${SITE.since}년 개원 이래 쌓아 온 수술 경험입니다.` },
+      { num: "60,000", unit: "례 이상", title: "백내장 수술 경험", desc: `${SITE.since}년 개원 이래 쌓아 온\n수술 경험입니다.` },
       { num: "1:1", unit: "", title: "맞춤 인공수정체 선택", desc: "정밀 검사와 생활 습관을 함께 고려해 렌즈를 고릅니다." },
       { num: "ONE", unit: "", title: "망막까지 한 곳에서", desc: "망막클리닉 보임과 함께 망막·시신경 상태까지 확인합니다." },
       { num: "AFTER", unit: "", title: "수술 후 정기 관리", desc: "회복 경과와 후발백내장 여부를 꾸준히 확인합니다." },
@@ -288,7 +288,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                   {t.unit && <small>{t.unit}</small>}
                 </p>
                 <p className={styles.trustItemTitle}>{text(t.title)}</p>
-                <p className={styles.trustDesc}>{t.desc}</p>
+                <p className={styles.trustDesc}>{text(t.desc)}</p>
               </li>
             ))}
           </ul>

@@ -18,14 +18,20 @@ const TABS: { key: Tab; label: string }[] = [
   { key: "retina", label: CLINIC_LABEL.retina },
 ];
 
-/** 고정 헤더 높이만큼 띄워서 해당 원장 프로필로 스크롤 (Lenis 우선) */
+/** 해당 원장 프로필로 스크롤 (Lenis 우선). 고정 헤더만큼 띄우는 값은 .profile 의 scroll-margin-top */
 function scrollToDoctor(slug: string) {
   const el = document.getElementById(slug);
   if (!el) return;
-  const offset = -((document.querySelector("header")?.getBoundingClientRect().height ?? 85) + 20);
   const lenis = getLenis();
-  if (lenis) lenis.scrollTo(el, { offset });
-  else window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY + offset, behavior: "smooth" });
+  if (!lenis) {
+    el.scrollIntoView({ behavior: "smooth" });
+    return;
+  }
+  // 위쪽 약력이 펼쳐지거나 접히면 브라우저가 스크롤 위치를 보정하는데 Lenis 는 그 전 위치를 기억하고 있어 엉뚱한 곳에 멈춘다.
+  // 지금 위치를 먼저 맞추고, 도착할 위치도 화면 기준으로 직접 계산해 넘긴다
+  const top = el.getBoundingClientRect().top + window.scrollY - (parseFloat(getComputedStyle(el).scrollMarginTop) || 0);
+  lenis.scrollTo(window.scrollY, { immediate: true, force: true });
+  lenis.scrollTo(top);
 }
 
 /** 클리닉 탭 + 원장별 프로필 (약력·진료시간 모두 펼친 상태). /about/doctors#slug 로 바로 이동 */
@@ -36,19 +42,33 @@ export default function DoctorList() {
   // 해시(#slug) 진입·사진 카드 클릭 시 전체 탭으로 돌리고 스크롤
   useEffect(() => {
     const timers: number[] = [];
-    const goToHash = () => {
-      const slug = decodeURIComponent(window.location.hash.slice(1));
-      if (!DOCTORS.some((d) => d.slug === slug)) return;
+    const goTo = (slug: string, delay: number) => {
       setTab("all");
       setTarget(slug);
-      // 렌더·Lenis 초기화(Providers 이펙트) 이후에 이동
-      timers.push(window.setTimeout(() => scrollToDoctor(slug), 200));
+      timers.push(window.setTimeout(() => scrollToDoctor(slug), delay));
     };
+    const goToHash = () => {
+      const slug = decodeURIComponent(window.location.hash.slice(1));
+      // 렌더·Lenis 초기화(Providers 이펙트) 이후에 이동
+      if (DOCTORS.some((d) => d.slug === slug)) goTo(slug, 200);
+    };
+    // 위 사진 카드(DoctorsPage)를 누르면 브라우저의 순간 이동을 막고 한 번만 부드럽게 간다.
+    // 막지 않으면 먼저 순간 이동한 뒤 앞서 펼친 약력이 접히며 화면이 밀려 시간표 쪽에 떨어졌다가, 다시 사진 쪽으로 튕겨 올라갔다 (2026-12-16)
+    const onClick = (e: MouseEvent) => {
+      if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      const slug = (e.target as Element).closest?.('a[href^="#"]')?.getAttribute("href")?.slice(1);
+      if (!slug || !DOCTORS.some((d) => d.slug === slug)) return;
+      e.preventDefault();
+      window.history.replaceState(null, "", `#${slug}`);
+      goTo(slug, 50); // 약력이 접히고 펼쳐진 뒤의 위치로
+    };
+    document.addEventListener("click", onClick);
     timers.push(window.setTimeout(goToHash, 0));
     window.addEventListener("hashchange", goToHash);
     return () => {
       timers.forEach((t) => window.clearTimeout(t));
       window.removeEventListener("hashchange", goToHash);
+      document.removeEventListener("click", onClick);
     };
   }, []);
 

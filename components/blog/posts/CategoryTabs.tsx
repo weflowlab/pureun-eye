@@ -22,7 +22,7 @@ export function CategoryTabs({ basePath, categories, current, mode = "query", cl
   const hrefOf = (slug: string) => (mode === "path" ? `/blog/${slug}` : `${basePath}?category=${slug}`);
   const allHref = mode === "path" ? "/blog/posts" : basePath;
   return (
-    <div className={`mt-5 flex flex-nowrap gap-x-5 overflow-x-auto whitespace-nowrap text-sm [scrollbar-width:none] md:text-base [&::-webkit-scrollbar]:hidden ${className}`}>
+    <div className={`mt-5 flex flex-nowrap gap-x-5 overflow-x-auto overflow-y-hidden whitespace-nowrap text-sm [scrollbar-width:none] md:text-base [&::-webkit-scrollbar]:hidden ${className}`}>
       <Link href={allHref} className={`${base} ${isAll ? active : inactive}`}>
         전체
       </Link>

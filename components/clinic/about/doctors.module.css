@@ -95,7 +95,7 @@
 .moreBtn { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee { overflow-x: auto; }
+  .marquee { overflow-x: auto; overflow-y: hidden; }
   .marqueeTrack { animation: none; }
 }
 

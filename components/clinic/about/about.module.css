@@ -27,7 +27,7 @@
 /* ───── 진료시간표 ───── */
 .legend { display: flex; align-items: center; justify-content: flex-end; gap: 10px; margin-bottom: 12px; font-size: 13px; }
 .legendOff { color: var(--color-light-grey); }
-.tableScroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.tableScroll { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
 .table { width: 100%; min-width: 640px; text-align: center; table-layout: fixed; }
 .colPeriod { width: 70px; }
 .colTime { width: 120px; }

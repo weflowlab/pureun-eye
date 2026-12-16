@@ -84,7 +84,7 @@
   .total b { font-size: 48px; }
   .desc { font-size: 15px; }
   .more { margin-top: 24px; padding: 12px 22px; font-size: 14px; }
-  .viewport { overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; mask-image: none; }
+  .viewport { overflow-x: auto; overflow-y: hidden; scroll-snap-type: x mandatory; scrollbar-width: none; mask-image: none; }
   .viewport::-webkit-scrollbar { display: none; }
   .track { gap: 14px; padding: 4px 5% 8px 0; }
   .card { width: 76vw; max-width: 320px; scroll-snap-align: start; }
