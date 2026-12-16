@@ -17,14 +17,14 @@ const TRUST = {
     items: [
       { num: String(SITE.since), unit: "년부터", title: "이어온 망막 진료", desc: "개원 때부터 전북 지역 망막 환자를 진료해 왔습니다." },
       { num: "400", unit: "례 이상", title: "매년 시행하는 망막 수술", desc: "망막박리·당뇨망막병증 등 중증 질환을 가까이에서 수술합니다." },
-      { num: "4", unit: "인", title: "망막 전문 의료진", desc: "진단부터 수술, 경과 관찰까지 같은 의료진이 함께합니다." },
-      { num: "200", unit: "°", title: "초광각 망막 검사", desc: "Optos·OCT 혈관조영 등 망막 전용 장비로 정밀하게 살핍니다." },
+      { num: "4", unit: "인", title: "망막 전문 의료진", desc: "수술 집도의가 수술 후 진료와 관리까지 책임지도록 합니다." },
+      { num: "6,000", unit: "례 이상", title: "매년 시행되는\n안구 내 주사치료", desc: "삼출성 황반변성, 당뇨황반부종 등 다양한 망막질환에서 주사를 시행하고 있습니다." },
     ],
   },
   cataract: {
     title: "*푸른안과 백내장 클리닉*이 함께합니다",
     items: [
-      { num: "30,000", unit: "례 이상", title: "백내장 수술 경험", desc: `${SITE.since}년 개원 이래 쌓아 온 수술 경험입니다.` },
+      { num: "60,000", unit: "례 이상", title: "백내장 수술 경험", desc: `${SITE.since}년 개원 이래 쌓아 온 수술 경험입니다.` },
       { num: "1:1", unit: "", title: "맞춤 인공수정체 선택", desc: "정밀 검사와 생활 습관을 함께 고려해 렌즈를 고릅니다." },
       { num: "ONE", unit: "", title: "망막까지 한 곳에서", desc: "망막클리닉 보임과 함께 망막·시신경 상태까지 확인합니다." },
       { num: "AFTER", unit: "", title: "수술 후 정기 관리", desc: "회복 경과와 후발백내장 여부를 꾸준히 확인합니다." },
@@ -287,7 +287,7 @@ export default function DiseaseTemplate({ d }: { d: Disease }) {
                   {t.num}
                   {t.unit && <small>{t.unit}</small>}
                 </p>
-                <p className={styles.trustItemTitle}>{t.title}</p>
+                <p className={styles.trustItemTitle}>{text(t.title)}</p>
                 <p className={styles.trustDesc}>{t.desc}</p>
               </li>
             ))}

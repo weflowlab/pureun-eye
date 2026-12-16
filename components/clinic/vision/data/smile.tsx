@@ -164,7 +164,7 @@ export const SMILE: Procedure = {
   aftercare: {
     title: "스마일라식 전후,\n*이것만은 지켜 주세요*",
     sub: "수술 결과는 수술 후 관리까지 포함해 완성됩니다.",
-    image: "수술 후 검진 사진",
+    image: "스마일라식 전후 관리 사진",
     imageTag: "수술 후 관리",
     imageCaption: "검진 · 시력 안정 확인",
     pre: [

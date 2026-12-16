@@ -50,6 +50,20 @@ export const EQUIPMENTS: Equipment[] = [
     points: [[{ b: "망막·유리체 수술" }, "을 위한 통합 수술 시스템"], ["고속 절삭 및 레이저 기능 내장"]],
   },
   {
+    // 병원 요청으로 추가 (2026-12-16). 사진은 제조사 제품 사진(UNITY VCS, 투명 배경 TIF)을 변환
+    model: "UNITY",
+    group: "surgery",
+    maker: "Alcon (미국)",
+    category: "백내장 · 망막 통합 시스템",
+    image: "/images/equipment/unity.webp",
+    // 병원이 준 UNITY VCS 안내 이미지 문구 (2026-12-16)
+    points: [
+      [{ b: "백내장 수술과 망막 수술" }, "에 활용되는 통합 수술 플랫폼"],
+      [{ b: "유체 조절, 초음파, 망막 절삭 기능" }, "을 하나의 시스템 안에서 활용"],
+      [{ b: "수술 중 눈 안 압력과 유체 흐름" }, "을 안정적으로 관리하는 데 도움"],
+    ],
+  },
+  {
     model: "Optos Daytona",
     group: "exam",
     maker: "Optos (영국)",

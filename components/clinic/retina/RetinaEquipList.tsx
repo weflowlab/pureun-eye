@@ -29,6 +29,7 @@ const GROUPS: { title: string; items: RetinaEquip[] }[] = [
       },
       {
         model: "Zeiss VISUCAM FAG",
+        photoModel: "VISUCAM FAG",
         maker: "ZEISS (독일)",
         category: "안저카메라 · 형광안저조영",
         desc: [
@@ -70,6 +71,7 @@ const GROUPS: { title: string; items: RetinaEquip[] }[] = [
       },
       {
         model: "Zeiss Visulas 532s",
+        photoModel: "Visulas 532s",
         maker: "ZEISS (독일)",
         category: "아르곤 레이저",
         desc: ["532nm 단일 파장으로 망막 광응고술을 시행합니다.", "망막열공, 망막박리, 당뇨망막병증 치료와 급성 폐쇄각 녹내장의 홍채절개술에 사용합니다."],
@@ -84,7 +86,19 @@ const GROUPS: { title: string; items: RetinaEquip[] }[] = [
         maker: "Alcon (미국)",
         category: "유리체절제술 장비",
         photoModel: "Constellation",
-        desc: ["23G·25G·27G 유리체절제술과 최대 7,500cpm 고속 절제를 지원합니다.", "안구 내 레이저 치료, 유리체 내 가스 주입 등을 한 장비로 시행합니다."],
+        desc: ["23G·25G·27G 유리체절제술과 최대 20,000cpm 고속 절제를 지원합니다.", "안구 내 레이저 치료, 유리체 내 가스 주입 등을 한 장비로 시행합니다."],
+      },
+      {
+        // 병원 요청으로 추가 (2026-12-16)
+        model: "Alcon UNITY",
+        maker: "Alcon (미국)",
+        category: "백내장 · 망막 통합 시스템",
+        photoModel: "UNITY",
+        desc: [
+          "백내장 수술과 망막 수술에 활용되는 통합 수술 플랫폼입니다.",
+          "수술 중 눈 안 압력과 유체 흐름을 안정적으로 관리하는 데 도움이 됩니다.",
+          "유체 조절, 초음파, 망막 절삭 기능을 하나의 시스템 안에서 활용 가능합니다.",
+        ],
       },
       {
         model: "Zeiss LUMERA 700",
@@ -110,7 +124,6 @@ export default function RetinaEquipList() {
       <SectionHead
         first
         title="망막클리닉 보임 장비"
-        sub="2013년 망막 수술 장비(Constellation)·초광각 검사 장비(Optos), 2015년 비문증 치료 레이저(Ellex Ultra Q)를 도입했습니다."
       />
       <div className={styles.secBody}>
         {GROUPS.map((g) => (

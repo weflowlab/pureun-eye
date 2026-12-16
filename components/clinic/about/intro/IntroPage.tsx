@@ -7,12 +7,6 @@ import FieldStack from "./FieldStack";
 import IntroHero from "./IntroHero";
 import styles from "./intro.module.css";
 
-// 연간 방문·수술 수치 (기존 홈페이지 기준 — 기준 연도 확인 후 갱신)
-const STATS = [
-  { label: "연간 방문", num: "10만", unit: "명" },
-  { label: "연간 수술", num: "7천", unit: "명" },
-];
-
 // 주요 진료 분야 (사진은 병원 촬영본으로 교체, 설명의 \n은 줄바꿈)
 const FIELDS = [
   { en: "Vision Correction", title: "시력교정 클리닉", desc: "스마일라식 · 라섹 등\n각막 상태에 맞는 시력교정수술을 안내합니다.", href: "/vision/smile", label: "시력교정" },
@@ -59,20 +53,10 @@ export default function IntroPage() {
             </div>
             <div className={styles.philoText} suppressHydrationWarning data-aos="fade-up" data-aos-delay="100">
               <p className={styles.body}>
-                궁극적으로 환자와 의료진 모두 사람이며, 기술은 사람의 삶을 위한 것이기 때문입니다. 꼭 필요한 검사를 빠뜨리지 않고, <br className="pc_block" />
-                수술 후 관리까지 생각하며 진료합니다.
+                {SITE.name} 의료진은 전문성을 추구합니다. <br />
+                그러나 동시에 그 기술이 항상 사람을 향해야 함을 믿습니다. 그래서 {SITE.name} 전 직원은 환자 한 분 한 분을 내 가족처럼 살핍니다. 꼭 필요한 검사를 놓치지 않는 꼼꼼함으로, <br />
+                수술 후의 평온한 일상까지 끝까지 함께하겠습니다.
               </p>
-              <dl className={styles.stats}>
-                {STATS.map((s) => (
-                  <div key={s.label}>
-                    <dt>{s.label}</dt>
-                    <dd>
-                      {s.num}
-                      <small>{s.unit}</small>
-                    </dd>
-                  </div>
-                ))}
-              </dl>
               <div className={styles.photoCard}>
                 <Placeholder label="상담 안내 배경" aspectRatio="323 / 419" />
               </div>
@@ -101,8 +85,8 @@ export default function IntroPage() {
         <div className={`${styles.inner} ${styles.promiseInner}`}>
           <div className={styles.promiseHead} suppressHydrationWarning data-aos="fade-up">
             <h2 className={styles.secTitle}>
-              <span>진료의 깊이는</span>
-              <strong>안전함에서 시작됩니다</strong>
+              <span>진료의 기준은 안전,</span>
+              <strong>진료의 완성은 환자의 회복입니다</strong>
             </h2>
             <p className={styles.promiseLead}>{SITE.name}가 지키는 네 가지 약속</p>
           </div>
@@ -111,7 +95,7 @@ export default function IntroPage() {
               <li key={v.title} suppressHydrationWarning data-aos="fade-up" data-aos-delay={i * 80}>
                 <span className={styles.promiseIcon}>{v.icon}</span>
                 <div>
-                  <p className={styles.promiseTitle}>{v.title}</p>
+                  <p className={styles.promiseTitle}>{v.promiseTitle}</p>
                   <p className={styles.promiseDesc}>{v.desc}</p>
                 </div>
               </li>

@@ -17,7 +17,9 @@ export const SITE = {
   bizNo: "418-06-98556",
   since: 2001,
   kakaoUrl: "#",
-  instagramUrl: "#",
+  /** 네이버 예약 (병원 제공 2026-12-16) */
+  naverBookingUrl: "https://naver.me/Gq8hsFSy",
+  instagramUrl: "https://www.instagram.com/pureun_eye",
   /** 메인 히어로 배경 영상 (병원 유튜브 "전주푸른안과 진료철학", 1분 37초). 영상 파일을 직접 올리지 않고 유튜브를 무음·반복으로 깐다 */
   heroYoutubeId: "RQANu1LUoPs",
   /** 반복 구간(초). 영상 길이 97.3초 — 마지막 로고 화면까지 다 보여 주고, 끝(추천 영상 화면) 직전에 처음으로 돌아간다 */

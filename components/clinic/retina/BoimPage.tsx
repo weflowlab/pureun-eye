@@ -30,6 +30,7 @@ const FOCUS = [
 
 // 망막클리닉 의료진 (lib/doctors.ts 공통 데이터, 사진은 추후 교체)
 const RETINA_DOCTORS = DOCTORS.filter((d) => d.clinic === "retina");
+// 이 페이지에서는 진료 분야 중 시력교정수술을 빼고 보여 준다 (병원 요청 2026-12-16). 의료진소개에는 그대로 나온다
 
 /** 망막클리닉 보임 소개 페이지 */
 export default function BoimPage() {
@@ -124,7 +125,7 @@ export default function BoimPage() {
               </div>
               <p className={styles.doctorRole}>{d.title}</p>
               <p className={styles.doctorName}>{d.name}</p>
-              <p className={styles.doctorFields}>{d.specialties.join(", ")}</p>
+              <p className={styles.doctorFields}>{d.specialties.filter((s) => s !== "시력교정수술").join(", ")}</p>
               <Link href={`/about/doctors#${d.slug}`} className={styles.doctorLink}>
                 자세히 보기
               </Link>

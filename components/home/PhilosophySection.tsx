@@ -26,10 +26,11 @@ export default function PhilosophySection() {
           title="“See more, Do more”"
           sub={
             <>
-              {SITE.name}는 {SITE.since}년 개원 이래 <b>‘안전함’</b>을 추구해 왔습니다.{" "}
-              <br />
-              많은 수술보다, 수술 후의 관리까지 고려한 <br className={home.moBr} />
-              안전한 수술을 합니다.
+              {SITE.name}가 추구하는 것은 단순한 시력 수치가 아니라 <br className={home.moBr} />
+              환자들이 보다 행복한 삶으로 복귀하는 것입니다. <br />
+              <br className={home.moBr} />
+              {SITE.name}의 시선은 단순한 시력 수치가 아닌 <br className={home.moBr} />
+              환자분들의 <b>행복한 삶</b>을 향하고 있습니다.
             </>
           }
         />

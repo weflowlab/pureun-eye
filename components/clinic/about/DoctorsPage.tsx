@@ -17,7 +17,7 @@ export default function DoctorsPage({ path }: SubPageProps) {
           <div className={styles.introHead} suppressHydrationWarning data-aos="fade-up">
             <p className={styles.brand}>Pureun Eye Clinic</p>
             <h2 className={styles.introTitle}>
-              <span>많은 수술보다,</span>
+              <span>필요한 수술,</span>
               <strong>안전한 수술을 합니다</strong>
             </h2>
             <p className={styles.introSub}>

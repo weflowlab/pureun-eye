@@ -65,7 +65,9 @@ PICKS = {
     "doctor-eun-jun-soo-surgery": "031",
     "doctor-cha-dong-min-clinic": "021",
     "doctor-cha-dong-min-clinic-2": "034",
+    "doctor-cha-dong-min-clinic-3": "023",
     "doctor-cha-dong-min-surgery": "049",
+    "doctor-cha-dong-min-surgery-2": "048",
 }
 
 

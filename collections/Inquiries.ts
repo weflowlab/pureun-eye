@@ -15,7 +15,8 @@ export const Inquiries: CollectionConfig = {
     hideAPIURL: true, // 개발자용 "API" 탭을 숨긴다
     useAsTitle: "name",
     defaultColumns: ["name", "phone", "subjects", "status", "createdAt"],
-    group: "홈페이지",
+    // 왼쪽 메뉴·처음 화면에서 숨긴다 — 병원에 상담사가 없어 상담 양식을 뺐다 (2026-12-16). 들어와 있던 문의는 지우지 않았고 /admin/collections/inquiries 로 볼 수 있다
+    group: false,
     description: "홈페이지 '상담 신청하기' 로 들어온 문의입니다.\n연락 후 상태를 바꿔 두면 목록에서 구분됩니다.",
     listSearchableFields: ["name", "phone", "message"],
     pagination: { defaultLimit: 20 },

@@ -1,6 +1,6 @@
 // 관리자 처음 화면 맨 위 (payload.config admin.components.beforeDashboard).
 // 홈페이지 / 웹블로그를 두 상자로 나눠 들어오자마자 할 일이 보이게 한다 — 섞여 있어 어렵다는 의견 (2026-12-04).
-//   홈페이지: 새 상담 문의 개수 + 상담 문의 · 팝업 바로가기
+//   홈페이지: 공지사항 · 자주묻는질문 · 팝업 바로가기 (상담 문의는 상담 양식을 빼면서 숨겼다, 2026-12-16)
 //   웹블로그: "새 글 쓰기" 큰 버튼 + 최근에 손댄 글 다섯 편 (웹블로그 기본형 webblog-base 의 처음 화면)
 // 서버 컴포넌트라 Payload 가 넘겨주는 payload 로 바로 읽는다. 읽기에 실패해도 버튼은 그대로 보인다.
 import Link from "next/link";
@@ -21,14 +21,13 @@ const fmt = (iso?: string | null) => {
 
 export async function DashboardWrite({ payload }: { payload?: Payload }) {
   let recent: RecentPost[] = [];
-  let newInquiries: number | null = null;
   if (payload) {
-    const [posts, inquiries] = await Promise.allSettled([
-      payload.find({ collection: "posts", limit: 5, sort: "-updatedAt", depth: 0, draft: true, select: { title: true, _status: true, updatedAt: true } }),
-      payload.count({ collection: "inquiries", where: { status: { equals: "new" } } }),
-    ]);
-    if (posts.status === "fulfilled") recent = posts.value.docs as RecentPost[];
-    if (inquiries.status === "fulfilled") newInquiries = inquiries.value.totalDocs;
+    try {
+      const posts = await payload.find({ collection: "posts", limit: 5, sort: "-updatedAt", depth: 0, draft: true, select: { title: true, _status: true, updatedAt: true } });
+      recent = posts.docs as RecentPost[];
+    } catch {
+      recent = []; // 글 목록을 못 읽어도 처음 화면은 떠야 한다
+    }
   }
 
   return (
@@ -37,21 +36,10 @@ export async function DashboardWrite({ payload }: { payload?: Payload }) {
         <div className="dash-write__head">
           <div>
             <h2 className="dash-write__title">홈페이지</h2>
-            <p className="dash-write__desc">
-              {newInquiries === null ? "상담 문의, 공지사항, 자주묻는질문, 팝업을 관리합니다." : newInquiries > 0 ? (
-                <>
-                  아직 연락하지 않은 상담 문의가 <strong className="dash-write__count">{newInquiries}건</strong> 있습니다.
-                </>
-              ) : (
-                "새로 들어온 상담 문의가 없습니다."
-              )}
-            </p>
+            <p className="dash-write__desc">공지사항, 자주묻는질문, 팝업을 관리합니다.</p>
           </div>
-          <div className="dash-write__actions dash-write__actions--five">
-            <Link href="/admin/collections/inquiries" className="dash-write__btn dash-write__btn--primary" prefetch={false}>
-              상담 문의
-            </Link>
-            <Link href="/admin/collections/notices" className="dash-write__btn" prefetch={false}>
+          <div className="dash-write__actions dash-write__actions--four">
+            <Link href="/admin/collections/notices" className="dash-write__btn dash-write__btn--primary" prefetch={false}>
               공지사항
             </Link>
             <Link href="/admin/collections/faqs" className="dash-write__btn" prefetch={false}>

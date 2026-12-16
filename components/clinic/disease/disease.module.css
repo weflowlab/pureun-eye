@@ -219,7 +219,7 @@
 /* 색: 열 머리 연하늘 · 행 머리 남색 · 칸 아주 연한 회청, 강조 열은 파랑 */
 .colHead { color: var(--color-primary); font-size: 18px; font-weight: 700; background: #eaf2ff; }
 .rowHead { color: #fff; font-size: 14px; font-weight: 600; background: var(--color-primary); }
-.cell { color: #222; background: #f5f8fc; }
+.cell { color: #222; background: #f5f8fc; white-space: pre-line; } /* 원고의 \\n 은 줄바꿈 */
 .colHead.hlCol { color: #fff; background: var(--point); }
 .cell.hlCol { background: #e6f2ff; }
 
@@ -290,7 +290,7 @@
 .trustList li + li { border-left: 1px solid rgba(255, 255, 255, 0.16); }
 .trustNum { color: #a9c8ff; font-size: 40px; font-weight: 700; line-height: 1; letter-spacing: -0.02em; }
 .trustNum small { margin-left: 4px; font-size: 16px; font-weight: 500; }
-.trustItemTitle { margin-top: 18px; font-size: 19px; font-weight: 700; }
+.trustItemTitle { margin-top: 18px; font-size: 19px; font-weight: 700; letter-spacing: -0.05em; white-space: nowrap; }
 .trustDesc { margin-top: 10px; color: rgba(255, 255, 255, 0.7); font-size: 15px; line-height: 1.7; }
 
 /* ───── FAQ: weflow 메인 방식 (왼쪽 제목 · 오른쪽 펼침 목록) ───── */
@@ -495,9 +495,9 @@
   /* 표 폭: 열 수에 따라 (3열 800px, 2열 580px) — 칸 안 문장이 한 줄로 */
   .grid { min-width: calc(140px + var(--cols) * 220px); font-size: 14px; }
   .colHead { font-size: 16px; }
-  /* 신뢰 포인트 제목은 한 줄 */
+  /* 신뢰 포인트: 긴 제목은 원고의 \n 자리에서 두 줄 */
   .trustList li { padding: 0 12px; }
-  .trustItemTitle { font-size: 15px; letter-spacing: -0.03em; white-space: nowrap; }
+  .trustItemTitle { margin-top: 14px; font-size: min(15px, 3.9vw); line-height: 1.45; } /* 두 줄 제목이 붙지 않게 */
   .trustDesc { font-size: 13px; }
   .swipeHint { display: block; }
 }

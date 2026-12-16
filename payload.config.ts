@@ -1,5 +1,5 @@
 // Payload CMS 설정. 홈페이지와 블로그가 하나의 관리자(/admin)·REST API(/api)를 쓴다.
-// 관리자 메뉴: 홈페이지(상담 문의·공지사항·자주묻는질문·팝업) / 웹블로그(글·카테고리·의료진·블로그 메인·병원 정보) / 설정(관리자 계정) / 통계(유입 관리)
+// 관리자 메뉴: 홈페이지(공지사항·자주묻는질문·팝업) / 웹블로그(글·카테고리·의료진·블로그 메인·병원 정보) / 설정(관리자 계정) / 통계(유입 관리)
 // 이미지 보관함은 메뉴에서 뺐다 (collections/Media.ts). 관리자 화면 문구·글쓰기 화면은 웹블로그 기본형(webblog-base)에서 가져왔다 (2026-12-04)
 // DB: 개발은 로컬 SQLite 파일, 운영은 DATABASE_URI 로 Postgres(Neon) 등에 연결.
 import path from "path";
@@ -63,7 +63,7 @@ export default buildConfig({
       },
       // 유입 관리: 왼쪽 메뉴 링크 + /admin/traffic 화면 (방문 기록 집계)
       afterNavLinks: ["@/components/blog/admin/TrafficNavLink#TrafficNavLink"],
-      // 처음 화면 맨 위: 홈페이지(새 상담 문의) / 웹블로그("새 글 쓰기" + 최근에 손댄 글) 두 상자
+      // 처음 화면 맨 위: 홈페이지(공지사항 등 바로가기) / 웹블로그("새 글 쓰기" + 최근에 손댄 글) 두 상자
       beforeDashboard: ["@/components/blog/admin/DashboardWrite#DashboardWrite"],
       afterDashboard: ["@/components/blog/admin/DashboardTrafficLink#DashboardTrafficLink"], // "통계 > 유입 관리" 카드
       views: {
@@ -195,7 +195,7 @@ export default buildConfig({
     },
   },
   // 왼쪽 메뉴는 묶음(group)이 처음 나오는 순서대로, 묶음 안은 컬렉션 → 글로벌 순서로 보인다:
-  // 홈페이지(상담 문의·공지사항·자주묻는질문·팝업) → 웹블로그(글·카테고리·의료진·블로그 메인·병원 정보) → 설정(관리자) → 통계
+  // 홈페이지(공지사항·자주묻는질문·팝업) → 웹블로그(글·카테고리·의료진·블로그 메인·병원 정보) → 설정(관리자) → 통계
   collections: [Inquiries, Notices, Faqs, Popups, Posts, Categories, Doctors, Media, Users, PageViews],
   globals: [HomePage, Clinic],
   editor: lexicalEditor(),

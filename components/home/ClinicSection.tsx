@@ -36,8 +36,8 @@ const SLIDES = [
     headline: "흐려진 시야, 미루지 마세요",
     desc: (
       <>
-        정밀 검사부터 수술 후 관리까지 <br className={styles.moBr} />
-        같은 의료진이 함께합니다.
+        수술 집도의가 수술 후 진료와 <br className={styles.moBr} />
+        관리까지 책임지도록 합니다.
       </>
     ),
     href: "/cataract/about",
@@ -142,9 +142,9 @@ export default function ClinicSection() {
             <div className={styles.copy}>
               <p className={styles.eyebrow}>{SITE.nameEn}</p>
               <h2 className={styles.title}>
-                {SITE.since}년부터 전주에서,
+                {SITE.since}년부터 이어온 신뢰,
                 <br />
-                {SITE.name}가 눈을 지킵니다
+                {SITE.name}가 당신의 눈을 지킵니다
               </h2>
               {/* key로 슬라이드가 바뀔 때마다 등장 애니메이션 재생 */}
               <div key={active} className={styles.slideCopy}>

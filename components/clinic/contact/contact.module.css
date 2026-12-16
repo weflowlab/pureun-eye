@@ -1,5 +1,5 @@
-/* 상담 신청: 왼쪽 안내 | 오른쪽 폼 */
-.wrap { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: 80px; align-items: start; }
+/* 상담 문의: 왼쪽 안내 · 버튼 | 오른쪽 연락처 · 진료시간 */
+.wrap { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 80px; align-items: center; }
 
 /* ───── 왼쪽 안내 ───── */
 .brand { color: #9aa6bd; font-family: var(--font-italic), var(--font-playfair), serif; font-size: 20px; font-style: italic; }
@@ -10,13 +10,14 @@
 .title strong { font-weight: 700; color: #1d63d8; }
 .desc { margin-top: 18px; color: #666; font-size: 17px; line-height: 1.75; }
 
-/* 두 버튼 같은 폭, 내용에 맞게 좁게 */
-.btns { display: grid; grid-template-columns: repeat(2, 172px); gap: 10px; margin-top: 36px; }
+/* 세 버튼 같은 폭, 내용에 맞게 좁게 */
+.btns { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); max-width: 500px; gap: 10px; margin-top: 36px; }
 .btn {
   display: flex;
   gap: 8px;
   justify-content: center;
   align-items: center;
+  min-height: 50px; /* 아이콘 크기가 달라도 세 버튼 높이를 같게 */
   /* 한글이 처져 보여 글씨만 1px 위로 (높이 그대로) */
   padding: 14px 0 16px;
   font-size: 16px;
@@ -29,9 +30,10 @@
 .btn svg { transform: translateY(1px); }
 .call { color: #fff; background: var(--color-primary); }
 .kakao { color: #191919; background: #fee500; }
+.naver { color: #fff; background: #03c75a; }
 
-/* 연락처 · 진료시간 */
-.info { margin-top: 40px; border-top: 1px solid #e6e9ef; }
+/* 연락처 · 진료시간 카드 */
+.infoCard { padding: 28px 40px 32px; background: #fff; border: 1px solid #e6ebf3; border-radius: 24px; box-shadow: 0 24px 60px rgba(21, 44, 107, 0.08); }
 .info div { display: flex; gap: 20px; padding: 16px 4px; border-bottom: 1px solid #e6e9ef; }
 .info dt { flex-shrink: 0; width: 72px; color: #8a96ad; font-size: 15px; font-weight: 700; }
 .info dd { color: #222; font-size: 16px; }
@@ -41,7 +43,7 @@
 .notes li { color: #8a8a8a; font-size: 14px; line-height: 1.8; }
 .notes li::before { content: "※ "; }
 
-/* ───── 오른쪽 폼 카드 ───── */
+/* ───── 상담 양식 (지금은 쓰지 않음 — ConsultForm.tsx) ───── */
 .form {
   padding: 44px 44px 40px;
   background: #fff;
@@ -157,6 +159,7 @@ textarea.input { resize: vertical; line-height: 1.6; }
   .title { font-size: 27px; }
   .desc { font-size: 15px; }
   .form { padding: 30px 22px; border-radius: 20px; }
+  .infoCard { padding: 14px 22px 24px; border-radius: 20px; }
 }
 @media screen and (max-width: 768px) {
   .row2 { grid-template-columns: minmax(0, 1fr); gap: 0; }
@@ -164,6 +167,7 @@ textarea.input { resize: vertical; line-height: 1.6; }
   .agreeWrap { flex-wrap: wrap; row-gap: 0; }
   .agree { white-space: nowrap; }
   .agreeLink { flex-basis: 100%; margin-left: 30px; padding: 2px 0 8px; }
-  .btns { grid-template-columns: 1fr 1fr; }
+  .btns { grid-template-columns: 1fr 1fr; max-width: none; }
+  .naver { grid-column: 1 / -1; } /* 전화 · 카카오톡 아래 한 줄 */
   .info dd { font-size: 15px; }
 }

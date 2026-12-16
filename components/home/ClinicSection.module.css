@@ -135,7 +135,7 @@
 }
 @media screen and (max-width: 768px) {
   .visual { height: 520px; }
-  .title { font-size: 25px; }
+  .title { font-size: min(25px, 6.3vw); } /* 좁은 폰에서도 "푸른안과가 당신의 눈을 지킵니다" 가 한 줄에 들어가게 */
   .slideCopy { margin-top: 20px; padding-left: 14px; }
   .headline { font-size: 18px; }
   .desc { font-size: 14px; }

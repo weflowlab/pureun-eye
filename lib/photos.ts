@@ -79,6 +79,8 @@ const FOCUS: Partial<Record<PhotoKey, string>> = {
   // 상단 배너처럼 아주 넓은 칸에 들어가는 사람 사진: 얼굴이 잘리지 않게 위쪽을 남긴다
   "doctor-cha-dong-min-clinic-2": "50% 28%",
   "doctor-kim-han-gyu-clinic": "50% 32%",
+  "doctor-yoo-tae-young-surgery": "85% 50%", // 메인 클리닉 패널(PC 세로로 좁은 칸)에서 오른쪽에 있는 원장 얼굴이 잘리지 않게
+  "doctor-yoon-sang-won-surgery": "50% 20%", // 납작한 띠 칸에서 얼굴이 잘리지 않게 위쪽을 남긴다
   "exam-02": "30% 30%", // 왼쪽 두 사람(검사받는 분 · 직원)이 가운데 오게
   "consult-02": "50% 35%",
   "consult-01": "50% 55%", // 배너(PC)에서 헤더 아래로 머리부터 책상 위 손까지 들어오게
@@ -98,8 +100,8 @@ const RULES: [RegExp, PhotoKey][] = [
   [/^메인 비주얼 3$/, "doctor-cha-dong-min-clinic"],
   [/^메인 비주얼 4$/, "team-sofa"], // 인포데스크 단체(team-desk)는 모든 페이지 상담 띠에 쓰므로
   // 메인 진료과목 패널 · 썸네일
-  [/^시력교정 클리닉 대표 이미지/, "doctor-yoo-tae-young-clinic"],
-  [/^푸른 백내장 노안센터 대표 이미지/, "doctor-kang-haeng-ku-surgery"],
+  [/^시력교정 클리닉 대표 이미지/, "doctor-kang-haeng-ku-surgery"], // 병원 요청 (2026-12-16)
+  [/^푸른 백내장 노안센터 대표 이미지/, "doctor-yoo-tae-young-surgery"], // 병원 요청 (2026-12-16)
   [/^망막클리닉 보임 대표 이미지/, "doctor-park-young-myoung-clinic"],
   [/^시력교정$/, "exam-02"],
   [/^백내장$/, "doctor-kang-haeng-ku-surgery"],
@@ -179,6 +181,7 @@ const RULES: [RegExp, PhotoKey][] = [
   [/^눈 통증 이미지$/, "symptom-eye-pain"],
   [/^충혈 이미지$/, "symptom-red-eye"],
   [/^수술 후 검진 사진$/, "doctor-yoo-tae-young-consult"],
+  [/^스마일라식 전후 관리 사진$/, "doctor-yoon-sang-won-surgery"], // 병원 요청 JJPREYE_047 (2026-12-16)
   // 백내장 수술 과정 단계 (진단 → 검사 → 계획 → 회복)
   [/^진단 및 상담$/, "consult-02"],
   [/^정밀 검사와 눈 상태 확인$/, "exam-01"],
@@ -191,17 +194,18 @@ const RULES: [RegExp, PhotoKey][] = [
   [/^정밀 검사$/, "exam-02"],
   [/^감별 진단$/, "doctor-yoon-sang-won-clinic-2"],
   [/^(진단 · 치료 계획|진단 · 수술 계획|맞춤 수술 계획)$/, "doctor-park-young-myoung-consult"],
-  [/^(수술 후 관리|비문증 경과 관찰|건성 황반변성 관리)$/, "doctor-yoo-tae-young-consult"],
+  [/^건성 황반변성 관리$/, "doctor-cha-dong-min-surgery-2"], // 병원 요청 JJPREYE_048 (2026-12-16)
+  [/^(수술 후 관리|비문증 경과 관찰)$/, "doctor-yoo-tae-young-consult"],
   // (푸터 위 상담 띠가 consult-01 이라 카드에는 다른 상담 사진을)
   [/^전신 질환 관리$/, "doctor-kim-han-gyu-clinic"],
   [/^원인 치료$/, "consult-02"],
-  [/^스테로이드 치료$/, "doctor-yoo-tae-young-consult"],
+  [/^스테로이드 치료$/, "doctor-cha-dong-min-clinic-3"], // 포도막염 "원인이 불분명한 경우" — 병원 요청 JJPREYE_023 (2026-12-16)
   [/^(레이저 광응고술|범망막 레이저 광응고술|망막 레이저 치료|방벽 레이저 치료)$/, "doctor-eun-jun-soo-clinic"],
   [/^(안구 내 주사 치료|습성 황반변성 주사 치료)$/, "doctor-eun-jun-soo-surgery"],
   [/^공막돌륭술$/, "doctor-park-young-myoung-surgery"],
   // 치료 카드 한 줄은 모두 같은 종류(수술 장면 사진)로 — 흰 배경 장비 컷이 섞이면 들쭉날쭉해 보인다
   [/^유리체절제술$/, "doctor-kim-han-gyu-surgery"],
-  [/^Nd-YAG 레이저 치료$/, "doctor-cha-dong-min-surgery"],
+  [/^비문증 유리체절제술$/, "doctor-cha-dong-min-surgery"],
   [/^수정체 제거와 렌즈 삽입$/, "doctor-kang-haeng-ku-surgery"],
   [/^인공수정체 공막 고정술$/, "doctor-kim-han-gyu-surgery"],
   [/^인공수정체 교체술$/, "doctor-yoon-sang-won-surgery"],
