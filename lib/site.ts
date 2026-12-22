@@ -16,7 +16,7 @@ export const SITE = {
   fax: "063-278-2030",
   bizNo: "418-06-98556",
   since: 2001,
-  kakaoUrl: "#",
+  kakaoUrl: "https://pf.kakao.com/_fAKfxl",
   /** 네이버 예약 (병원 제공 2026-12-16) */
   naverBookingUrl: "https://naver.me/Gq8hsFSy",
   instagramUrl: "https://www.instagram.com/pureun_eye",
